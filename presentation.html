@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI-Ready School Leaders — Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+/* === THEME: ANTHROPIC-INSPIRED === */
+:root {
+  --parchment: #f5f4ed;
+  --ivory: #faf9f5;
+  --deep-dark: #141413;
+  --dark-surface: #30302e;
+  --terracotta: #c96442;
+  --coral: #d97757;
+  --charcoal-warm: #4d4c48;
+  --olive-gray: #5e5d59;
+  --stone-gray: #87867f;
+  --warm-silver: #b0aea5;
+  --border-cream: #f0eee6;
+  --border-warm: #e8e6dc;
+  --warm-sand: #e8e6dc;
+  --error: #b53333;
+
+  --font-serif: 'Noto Serif Thai', Georgia, serif;
+  --font-sans: 'Sarabun', system-ui, Arial, sans-serif;
+
+  --title-size: clamp(2.6rem, 6.5vw, 4.8rem);
+  --h2-size: clamp(2rem, 4.2vw, 3.4rem);
+  --h3-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  --h4-size: clamp(1.15rem, 1.9vw, 1.55rem);
+  --body-size: clamp(0.95rem, 1.55vw, 1.2rem);
+  --small-size: clamp(0.82rem, 1.2vw, 1.05rem);
+  --label-size: clamp(0.7rem, 0.9vw, 0.85rem);
+
+  --slide-padding: clamp(1.5rem, 5vw, 5rem);
+  --content-gap: clamp(0.6rem, 1.5vw, 1.5rem);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* === VIEWPORT BASE (mandatory) === */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html, body { height:100%; overflow-x:hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.slide-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 100%;
+  overflow: hidden;
+  padding: var(--slide-padding);
+}
+
+img, .image-container { max-width:100%; max-height:min(50vh,400px); object-fit:contain; }
+
+@media (max-height: 700px) {
+  :root { --slide-padding: clamp(0.75rem, 3vw, 2rem); --content-gap: clamp(0.4rem, 1vw, 1rem); --title-size: clamp(1.8rem, 5vw, 3rem); --h2-size: clamp(1.4rem, 3.2vw, 2.2rem); --h4-size: clamp(1rem, 1.6vw, 1.25rem); --body-size: clamp(0.82rem, 1.3vw, 1rem); --small-size: clamp(0.72rem, 1.05vw, 0.9rem); }
+}
+@media (max-height: 600px) {
+  :root { --slide-padding: clamp(0.5rem, 2vw, 1.5rem); --content-gap: clamp(0.25rem, 0.8vw, 0.6rem); --title-size: clamp(1.5rem, 4vw, 2.3rem); --h2-size: clamp(1.2rem, 2.8vw, 1.8rem); --body-size: clamp(0.75rem, 1.2vw, 0.92rem); --small-size: clamp(0.65rem, 1vw, 0.8rem); }
+  .nav-dots, .keyboard-hint, .decorative { display: none; }
+}
+@media (max-height: 500px) {
+  :root { --slide-padding: clamp(0.4rem, 1.5vw, 1rem); --title-size: clamp(1.2rem, 3.5vw, 1.8rem); --h2-size: clamp(1rem, 2.5vw, 1.4rem); --body-size: clamp(0.68rem, 1vw, 0.82rem); --small-size: clamp(0.6rem, 0.9vw, 0.72rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* === SLIDE THEMES === */
+.slide-dark  { background: var(--deep-dark); }
+.slide-light { background: var(--parchment); }
+.slide-warm  { background: var(--dark-surface); }
+
+/* === TYPOGRAPHY === */
+.serif { font-family: var(--font-serif); }
+.sans  { font-family: var(--font-sans); }
+
+h1, .h1 { font-family: var(--font-serif); font-size: var(--title-size); font-weight: 600; line-height: 1.20; }
+h2, .h2 { font-family: var(--font-serif); font-size: var(--h2-size); font-weight: 600; line-height: 1.25; }
+h3, .h3 { font-family: var(--font-serif); font-size: var(--h3-size); font-weight: 500; line-height: 1.35; }
+h4, .h4 { font-family: var(--font-sans);  font-size: var(--h4-size); font-weight: 600; line-height: 1.40; }
+p, .body { font-family: var(--font-sans);  font-size: var(--body-size); line-height: 1.70; }
+.label  { font-family: var(--font-sans);  font-size: var(--label-size); font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; }
+
+/* colour helpers */
+.c-dark   { color: var(--deep-dark); }
+.c-olive  { color: var(--olive-gray); }
+.c-stone  { color: var(--stone-gray); }
+.c-ivory  { color: var(--ivory); }
+.c-silver { color: var(--warm-silver); }
+.c-terra  { color: var(--terracotta); }
+.c-coral  { color: var(--coral); }
+.c-sand   { color: var(--warm-sand); }
+
+/* === LAYOUT === */
+.center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.max-w  { max-width: min(90vw, 1100px); width: 100%; }
+.gap-xs { gap: clamp(0.25rem, 0.6vw, 0.6rem); }
+.gap-sm { gap: clamp(0.5rem, 1vw, 1rem); }
+.gap-md { gap: clamp(0.8rem, 1.5vw, 1.5rem); }
+.gap-lg { gap: clamp(1.2rem, 2vw, 2rem); }
+
+.row    { display: flex; align-items: flex-start; }
+.col    { display: flex; flex-direction: column; }
+.grid2  { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.8rem, 1.5vw, 1.5rem); }
+.grid3  { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(0.6rem, 1.2vw, 1.2rem); }
+.grid4  { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: clamp(0.5rem, 1vw, 1rem); }
+
+/* === CARDS === */
+.card {
+  background: var(--ivory);
+  border: 1px solid var(--border-cream);
+  border-radius: 12px;
+  padding: clamp(0.8rem, 1.5vw, 1.5rem) clamp(1rem, 1.8vw, 1.8rem);
+  box-shadow: rgba(0,0,0,0.05) 0 4px 24px;
+}
+.card-dark {
+  background: var(--dark-surface);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: clamp(0.8rem, 1.5vw, 1.5rem) clamp(1rem, 1.8vw, 1.8rem);
+}
+.card-sand {
+  background: var(--warm-sand);
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: clamp(0.7rem, 1.2vw, 1.2rem) clamp(0.9rem, 1.5vw, 1.5rem);
+}
+.card-terra {
+  background: rgba(201,100,66,0.1);
+  border: 1px solid rgba(201,100,66,0.25);
+  border-radius: 10px;
+  padding: clamp(0.7rem, 1.2vw, 1.2rem) clamp(0.9rem, 1.5vw, 1.5rem);
+}
+.card-error {
+  background: rgba(181,51,51,0.07);
+  border: 1px solid rgba(181,51,51,0.2);
+  border-radius: 10px;
+  padding: clamp(0.6rem, 1vw, 1rem) clamp(0.8rem, 1.3vw, 1.3rem);
+}
+
+/* === BADGES & TAGS === */
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 100px;
+  font-family: var(--font-sans); font-size: var(--label-size); font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+}
+.tag-light { background: var(--warm-sand); color: var(--charcoal-warm); }
+.tag-terra { background: rgba(201,100,66,0.15); color: var(--terracotta); }
+.tag-dark  { background: var(--dark-surface); color: var(--warm-silver); }
+.tag-error { background: rgba(181,51,51,0.12); color: var(--error); }
+
+.num-circle {
+  width: clamp(28px, 3vw, 40px); height: clamp(28px, 3vw, 40px);
+  border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: var(--body-size); font-weight: 500;
+}
+.nc-terra  { background: var(--terracotta); color: var(--ivory); }
+.nc-dark   { background: var(--dark-surface); color: var(--warm-silver); }
+.nc-sand   { background: var(--warm-sand); color: var(--charcoal-warm); }
+.nc-coral  { background: rgba(217,119,87,0.2); color: var(--coral); border: 1px solid rgba(217,119,87,0.3); }
+
+.icon-box {
+  width: clamp(32px, 3.5vw, 48px); height: clamp(32px, 3.5vw, 48px);
+  border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+}
+.ib-terra { background: rgba(201,100,66,0.12); }
+.ib-dark  { background: var(--dark-surface); }
+.ib-sand  { background: var(--warm-sand); }
+
+/* === DIVIDERS === */
+.divider      { height: 1px; background: var(--border-warm); width: 100%; }
+.divider-dark { height: 1px; background: rgba(255,255,255,0.08); width: 100%; }
+
+/* === STAT === */
+.big-stat {
+  font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 500; line-height: 1; color: var(--terracotta);
+}
+.big-stat-light { color: var(--ivory); }
+
+/* === QUOTE === */
+.quote-bar { border-left: 3px solid var(--terracotta); padding-left: clamp(0.8rem, 1.5vw, 1.5rem); }
+
+/* === DECORATIVE === */
+.deco-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,100,66,0.15);
+  pointer-events: none;
+}
+.deco-dot-grid {
+  position: absolute; pointer-events: none; opacity: 0.04;
+  background-image: radial-gradient(circle, var(--terracotta) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* === PROGRESS BAR === */
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: var(--terracotta); width: 0%;
+  transition: width 0.3s var(--ease-out-expo); z-index: 1000;
+}
+
+/* === NAV DOTS === */
+#nav-dots {
+  position: fixed; right: clamp(10px, 1.5vw, 20px); top: 50%;
+  transform: translateY(-50%); display: flex; flex-direction: column;
+  gap: 7px; z-index: 900;
+}
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(201,100,66,0.25); cursor: pointer;
+  transition: all 0.25s ease; border: none; padding: 0;
+}
+.nav-dot.active { background: var(--terracotta); transform: scale(1.4); }
+.nav-dot:hover  { background: var(--coral); }
+
+/* === SLIDE NUMBER === */
+.slide-num {
+  position: absolute; bottom: clamp(0.5rem, 1.5vw, 1.2rem); left: clamp(1rem, 3vw, 2.5rem);
+  font-family: var(--font-sans); font-size: var(--label-size);
+  color: var(--stone-gray); opacity: 0.5; letter-spacing: 0.05em;
+}
+.slide-num-light { color: var(--warm-silver); }
+
+/* === REVEAL ANIMATIONS === */
+.reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+}
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+.reveal:nth-child(1) { transition-delay: 0.05s; }
+.reveal:nth-child(2) { transition-delay: 0.15s; }
+.reveal:nth-child(3) { transition-delay: 0.25s; }
+.reveal:nth-child(4) { transition-delay: 0.35s; }
+.reveal:nth-child(5) { transition-delay: 0.45s; }
+.reveal:nth-child(6) { transition-delay: 0.50s; }
+.reveal:nth-child(7) { transition-delay: 0.55s; }
+.reveal:nth-child(8) { transition-delay: 0.60s; }
+
+.reveal-scale {
+  opacity: 0; transform: scale(0.92);
+  transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+}
+.slide.visible .reveal-scale { opacity: 1; transform: scale(1); }
+
+/* === SECTION BLOCK HEADER === */
+.block-label {
+  font-family: var(--font-sans); font-size: var(--label-size); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--terracotta); margin-bottom: clamp(0.5rem, 1vw, 1rem);
+}
+.time-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(201,100,66,0.12); color: var(--coral);
+  padding: 5px 14px; border-radius: 100px;
+  font-family: var(--font-sans); font-size: var(--small-size); font-weight: 500;
+}
+
+/* === ACTIVITY STEP === */
+.step-row { display: flex; align-items: flex-start; gap: clamp(0.6rem, 1vw, 1rem); }
+.step-line { width: 1px; background: var(--border-warm); flex-shrink: 0; margin: 0 auto; }
+
+/* === ROADMAP TABLE === */
+.roadmap-table { width: 100%; border-collapse: collapse; }
+.roadmap-table th { font-family: var(--font-sans); font-size: var(--small-size); font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--stone-gray); padding: 8px 12px; border-bottom: 1px solid var(--border-warm); text-align: left; }
+.roadmap-table td { font-family: var(--font-sans); font-size: var(--small-size); color: var(--charcoal-warm); padding: 8px 12px; border-bottom: 1px solid var(--border-cream); vertical-align: top; line-height: 1.5; }
+.roadmap-table tr:last-child td { border-bottom: none; }
+.roadmap-table td:first-child { font-weight: 600; color: var(--terracotta); white-space: nowrap; }
+
+/* === FAQ === */
+.faq-q { font-family: var(--font-sans); font-size: var(--body-size); font-weight: 600; color: var(--deep-dark); }
+.faq-a { font-family: var(--font-sans); font-size: var(--small-size); color: var(--olive-gray); line-height: 1.55; }
+
+/* === LETTER TEMPLATE === */
+.letter-box { background: var(--ivory); border: 1px solid var(--border-warm); border-radius: 12px; padding: clamp(1rem, 2vw, 2rem); }
+.letter-line { border-bottom: 1px solid var(--border-cream); padding-bottom: 4px; margin-bottom: 10px; font-family: var(--font-sans); font-size: var(--small-size); color: var(--charcoal-warm); }
+.blank { display: inline-block; min-width: 80px; border-bottom: 1px solid var(--olive-gray); color: var(--stone-gray); font-style: italic; }
+
+/* === RESOURCE CARD === */
+.res-card { background: var(--ivory); border: 1px solid var(--border-cream); border-radius: 10px; padding: clamp(0.6rem, 1vw, 1rem) clamp(0.8rem, 1.3vw, 1.3rem); display: flex; align-items: flex-start; gap: 10px; }
+.res-flag { font-size: clamp(1rem, 1.5vw, 1.3rem); flex-shrink: 0; margin-top: 2px; }
+.res-title { font-family: var(--font-sans); font-size: var(--small-size); font-weight: 600; color: var(--deep-dark); line-height: 1.3; }
+.res-sub   { font-family: var(--font-sans); font-size: calc(var(--small-size) * 0.9); color: var(--stone-gray); line-height: 1.4; }
+
+/* === ASSESSMENT SYSTEM === */
+.score-row { display:flex; gap:clamp(0.35rem,0.8vw,0.8rem); align-items:center; }
+.score-btn {
+  width:clamp(46px,6.5vw,76px); height:clamp(46px,6.5vw,76px);
+  border-radius:50%; border:2px solid var(--border-warm);
+  background:var(--ivory); cursor:pointer;
+  font-family:var(--font-serif); font-size:var(--h3-size); font-weight:500; color:var(--charcoal-warm);
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.18s ease; flex-shrink:0;
+}
+.score-btn:hover { border-color:var(--terracotta); color:var(--terracotta); background:rgba(201,100,66,0.07); transform:scale(1.06); }
+.score-btn.selected { background:var(--terracotta) !important; border-color:var(--terracotta) !important; color:var(--ivory) !important; transform:scale(1.1); }
+.score-labels { display:flex; justify-content:space-between; font-family:var(--font-sans); font-size:var(--label-size); color:var(--stone-gray); padding:0 3px; width:100%; }
+.assess-progress { height:4px; background:var(--border-cream); border-radius:2px; overflow:hidden; width:100%; }
+.assess-progress-fill { height:100%; background:var(--terracotta); border-radius:2px; transition:width 0.4s var(--ease-out-expo); }
+.assess-input {
+  width:100%; padding:clamp(0.65rem,1.2vw,1rem) clamp(0.9rem,1.5vw,1.3rem);
+  border:1.5px solid var(--border-warm); border-radius:10px;
+  background:var(--ivory); font-family:var(--font-sans); font-size:var(--body-size);
+  color:var(--deep-dark); outline:none; transition:border-color 0.2s; -webkit-appearance:none;
+}
+.assess-input:focus { border-color:var(--terracotta); box-shadow:0 0 0 3px rgba(201,100,66,0.1); }
+.role-btn {
+  cursor:pointer; border:1.5px solid var(--border-warm); background:var(--ivory);
+  transition:all 0.15s ease; padding:6px 18px; border-radius:100px;
+  font-family:var(--font-sans); font-size:var(--label-size); font-weight:600;
+  letter-spacing:0.07em; color:var(--charcoal-warm);
+}
+.role-btn.selected { background:var(--terracotta); border-color:var(--terracotta); color:var(--ivory); }
+.role-btn:hover:not(.selected) { border-color:var(--terracotta); color:var(--terracotta); }
+.result-bar-track { height:10px; background:rgba(255,255,255,0.1); border-radius:5px; overflow:hidden; }
+.result-bar-fill { height:100%; background:linear-gradient(90deg,var(--coral),var(--terracotta)); border-radius:5px; transition:width 1.2s var(--ease-out-expo); width:0%; }
+.result-cat-bar { height:5px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden; margin-top:4px; }
+.result-cat-fill { height:100%; background:var(--terracotta); border-radius:3px; transition:width 0.9s var(--ease-out-expo); width:0%; }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<nav id="nav-dots" aria-label="Slide navigation"></nav>
+
+<!-- ============================================================
+     SLIDE 1 — HERO (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Title slide">
+  <div class="deco-ring" style="width:min(60vw,700px);height:min(60vw,700px);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="deco-ring" style="width:min(40vw,450px);height:min(40vw,450px);top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(201,100,66,0.25);"></div>
+  <div class="slide-content center col gap-md" style="align-items:center;">
+    <div class="reveal tag tag-terra">Workshop · ผู้บริหาร + ครูแกนนำ</div>
+    <h1 class="reveal c-ivory" style="text-align:center;max-width:min(85vw,860px);">AI-Ready<br><span class="c-terra">School Leaders</span></h1>
+    <p class="reveal" style="font-family:var(--font-sans);font-size:var(--h4-size);color:var(--warm-silver);text-align:center;">พา รร. ผ่าน AI Transition</p>
+    <p class="reveal" style="font-family:var(--font-sans);font-size:var(--body-size);color:var(--stone-gray);text-align:center;margin-top:0.3rem;">Workshop 4 ชั่วโมง &nbsp;·&nbsp; Resources: OECD · UNESCO · Singapore MOE · OBEC</p>
+  </div>
+  <span class="slide-num slide-num-light">1 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 2 — WORKSHOP 4 OUTPUTS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="4 Workshop Outputs">
+  <div class="slide-content col gap-md" style="align-items:flex-start;max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">สิ่งที่คุณจะได้กลับไป</div>
+      <h2 class="c-dark">4 Outputs จาก Workshop นี้</h2>
+    </div>
+    <div class="reveal grid2" style="width:100%;">
+      <div class="card col gap-sm">
+        <div class="row gap-sm" style="align-items:center;">
+          <div class="icon-box ib-terra" style="font-size:1.4rem;">📊</div>
+          <h4 class="c-dark">AI Readiness Score</h4>
+        </div>
+        <p class="c-olive" style="font-size:var(--small-size);">คะแนนประเมินความพร้อม AI ของโรงเรียน ใช้เปรียบเทียบกับตัวเองใน 6 เดือน</p>
+      </div>
+      <div class="card col gap-sm">
+        <div class="row gap-sm" style="align-items:center;">
+          <div class="icon-box ib-terra" style="font-size:1.4rem;">📜</div>
+          <h4 class="c-dark">Policy Draft v0</h4>
+        </div>
+        <p class="c-olive" style="font-size:var(--small-size);">ร่าง AI Policy 1 หน้า ที่ ผอ.+ครูแกนนำเขียนร่วมกัน พร้อม refine ที่โรงเรียน</p>
+      </div>
+      <div class="card col gap-sm">
+        <div class="row gap-sm" style="align-items:center;">
+          <div class="icon-box ib-terra" style="font-size:1.4rem;">👥</div>
+          <h4 class="c-dark">Champions List 5 คน</h4>
+        </div>
+        <p class="c-olive" style="font-size:var(--small-size);">รายชื่อครูแกนนำ AI ที่คัดเลือกแล้ว พร้อมบทบาทและ timeline</p>
+      </div>
+      <div class="card col gap-sm">
+        <div class="row gap-sm" style="align-items:center;">
+          <div class="icon-box ib-terra" style="font-size:1.4rem;">🚀</div>
+          <h4 class="c-dark">6-Month Roadmap</h4>
+        </div>
+        <p class="c-olive" style="font-size:var(--small-size);">แผน 6 เดือนสำหรับ scale AI ทั้งโรงเรียน เริ่มได้ทันทีหลัง workshop</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">2 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 3 — OPENING QUOTE (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Opening quote">
+  <div class="deco-ring" style="width:min(45vw,500px);height:min(45vw,500px);top:-10%;right:-10%;border-color:rgba(201,100,66,0.1);"></div>
+  <div class="slide-content center col gap-lg" style="align-items:center;max-width:min(80vw,900px);margin:0 auto;">
+    <div class="reveal" style="width:clamp(2rem,4vw,3rem);height:3px;background:var(--terracotta);border-radius:2px;"></div>
+    <blockquote class="reveal" style="font-family:var(--font-serif);font-size:clamp(1.1rem,2.5vw,2rem);font-weight:500;color:var(--ivory);text-align:center;line-height:1.45;">
+      "ผู้บริหารที่ไม่ตัดสินใจเรื่อง AI วันนี้<br>
+      <span class="c-coral">คือผู้บริหารที่ตัดสินใจ</span><br>
+      ให้เด็กใช้แบบไม่มี guidance"
+    </blockquote>
+    <div class="reveal" style="width:clamp(2rem,4vw,3rem);height:3px;background:var(--terracotta);border-radius:2px;"></div>
+    <p class="reveal label" style="color:var(--stone-gray);letter-spacing:0.12em;">— AI-Ready School Leaders Workshop —</p>
+  </div>
+  <span class="slide-num slide-num-light">3 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 4 — TABLE OF CONTENTS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Table of contents">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">สารบัญ</div>
+      <h2 class="c-dark">Workshop ทั้ง 4 ชั่วโมง</h2>
+    </div>
+    <div class="reveal grid2" style="width:100%;gap:clamp(0.4rem,0.8vw,0.8rem);">
+      <div class="card-sand col gap-xs">
+        <div class="row gap-sm" style="align-items:center;"><div class="num-circle nc-terra">1</div><h4 class="c-dark">Block 1 — Future of AI in Education</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);padding-left:calc(clamp(28px,3vw,40px) + 0.5rem);">60 นาที · 3 Realities · 4 Global Models · AI Readiness Assessment</p>
+      </div>
+      <div class="card-sand col gap-xs">
+        <div class="row gap-sm" style="align-items:center;"><div class="num-circle nc-terra">2</div><h4 class="c-dark">Block 2 — AI Policy Framework</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);padding-left:calc(clamp(28px,3vw,40px) + 0.5rem);">75 นาที · Anatomy 7 ส่วน · Policy Sprint · Common Pitfalls</p>
+      </div>
+      <div class="card-sand col gap-xs">
+        <div class="row gap-sm" style="align-items:center;"><div class="num-circle nc-terra">3</div><h4 class="c-dark">Block 3 — AI Champions Program</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);padding-left:calc(clamp(28px,3vw,40px) + 0.5rem);">60 นาที · ทำไมต้อง Champions · Selection · 6-Month Roadmap</p>
+      </div>
+      <div class="card-sand col gap-xs">
+        <div class="row gap-sm" style="align-items:center;"><div class="num-circle nc-terra">4</div><h4 class="c-dark">Block 4 — Commitment</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);padding-left:calc(clamp(28px,3vw,40px) + 0.5rem);">15 นาที · Commitment Card · Accountability Loop</p>
+      </div>
+      <div class="card col gap-xs" style="grid-column:1/-1;">
+        <div class="row gap-sm" style="align-items:center;flex-wrap:wrap;gap:clamp(0.4rem,0.8vw,0.8rem);">
+          <div class="tag tag-light">📋 Templates พร้อมใช้</div>
+          <div class="tag tag-light">🌐 Resources Pack ไทย + ต่างประเทศ</div>
+          <div class="tag tag-light">❓ FAQ สำหรับครู</div>
+          <div class="tag tag-light">💌 Letter to Parents</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">4 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 5 — WHAT TO BRING (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="What to bring">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">ก่อนเริ่ม</div>
+      <h2 class="c-dark">สิ่งที่ต้องเตรียมมา</h2>
+      <p class="c-olive" style="font-size:var(--body-size);">Workshop สำหรับ <strong>ทีม</strong> — ผอ. + ครูแกนนำ 2–3 คน จากโรงเรียนเดียวกัน</p>
+    </div>
+    <div class="reveal col gap-sm" style="width:100%;">
+      <div class="card row gap-md" style="align-items:center;">
+        <div class="icon-box ib-terra" style="font-size:1.4rem;">💻</div>
+        <div><h4 class="c-dark">Laptop 1 เครื่อง/ทีม</h4><p class="c-olive" style="font-size:var(--small-size);">ผอ.+ครูแกนนำใช้ร่วมกันสำหรับ activities ทั้งหมด</p></div>
+      </div>
+      <div class="card row gap-md" style="align-items:center;">
+        <div class="icon-box ib-terra" style="font-size:1.4rem;">🤖</div>
+        <div><h4 class="c-dark">บัญชี Gemini (Gmail) + Claude (claude.ai)</h4><p class="c-olive" style="font-size:var(--small-size);">ลงทะเบียนล่วงหน้า — Free tier เพียงพอสำหรับ workshop</p></div>
+      </div>
+      <div class="card row gap-md" style="align-items:center;">
+        <div class="icon-box ib-terra" style="font-size:1.4rem;">📋</div>
+        <div><h4 class="c-dark">รายชื่อครู + ข้อมูลโรงเรียน</h4><p class="c-olive" style="font-size:var(--small-size);">จำนวนนักเรียน, ระดับชั้น, สังกัด — ใช้ใน Activity 3</p></div>
+      </div>
+      <div class="card row gap-md" style="align-items:center;">
+        <div class="icon-box ib-terra" style="font-size:1.4rem;">📄</div>
+        <div><h4 class="c-dark">Policy เดิม (ถ้ามี) + ข้อมูล Budget</h4><p class="c-olive" style="font-size:var(--small-size);">เช่น ระเบียบการใช้อินเทอร์เน็ต, งบประมาณ AI initiatives โดยประมาณ</p></div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">5 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 6 — BLOCK 1 HEADER (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Block 1 header">
+  <div class="deco-dot-grid" style="inset:0;opacity:0.04;background-image:radial-gradient(circle,var(--terracotta) 1px,transparent 1px);background-size:28px 28px;"></div>
+  <div class="slide-content center col gap-md" style="align-items:center;">
+    <div class="reveal tag tag-terra">Block 1 of 4</div>
+    <h1 class="reveal c-ivory" style="text-align:center;">Future of<br><span class="c-terra">AI in Education</span></h1>
+    <div class="reveal time-pill">⏱ 60 นาที &nbsp;·&nbsp; สร้าง mindset ร่วมกันก่อนเริ่มทำงานจริง</div>
+    <p class="reveal c-silver" style="font-size:var(--body-size);text-align:center;max-width:min(70vw,600px);">3 Realities ที่โรงเรียนเผชิญ · 4 Models โรงเรียน AI ทั่วโลก · Activity 1: AI Readiness Assessment</p>
+  </div>
+  <span class="slide-num slide-num-light">6 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 7 — 3 REALITIES OVERVIEW (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="3 Realities overview">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Block 1.1</div>
+      <h2 class="c-dark">3 Realities ที่โรงเรียนเผชิญ</h2>
+      <p class="c-olive" style="font-size:var(--body-size);">ความจริง 3 ข้อที่เกิดขึ้นแล้ว — ไม่ว่าโรงเรียนพร้อมหรือไม่</p>
+    </div>
+    <div class="reveal grid3" style="width:100%;">
+      <div class="card col gap-sm">
+        <div class="big-stat" style="font-size:clamp(2rem,4vw,3.5rem);">🌊</div>
+        <h4 class="c-dark">Reality 1</h4>
+        <h3 class="c-dark" style="font-size:var(--h4-size);">AI Tools ท่วมตลาด</h3>
+        <p class="c-olive" style="font-size:var(--small-size);">เด็กเข้าถึง AI ฟรีได้ทุกวัน ไม่ว่าโรงเรียนจะอนุญาตหรือไม่ก็ตาม</p>
+      </div>
+      <div class="card col gap-sm">
+        <div class="big-stat" style="font-size:clamp(2rem,4vw,3.5rem);">📭</div>
+        <h4 class="c-dark">Reality 2</h4>
+        <h3 class="c-dark" style="font-size:var(--h4-size);">Policy ว่างเปล่า</h3>
+        <p class="c-olive" style="font-size:var(--small-size);">โรงเรียน 78% ยังไม่มี AI Policy ที่ชัดเจน ทำให้ครูและเด็กใช้ตามใจชอบ</p>
+      </div>
+      <div class="card col gap-sm">
+        <div class="big-stat" style="font-size:clamp(2rem,4vw,3.5rem);">📚</div>
+        <h4 class="c-dark">Reality 3</h4>
+        <h3 class="c-dark" style="font-size:var(--h4-size);">ครูขาดทักษะ AI</h3>
+        <p class="c-olive" style="font-size:var(--small-size);">ครูส่วนใหญ่ไม่ได้รับการอบรม AI อย่างเป็นระบบ ทำให้สอนนักเรียนไม่ได้</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">7 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 8 — REALITY 1 DETAIL (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Reality 1 detail">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal tag tag-error">Reality 1</div>
+    <div class="reveal grid2" style="gap:clamp(1rem,3vw,3rem);align-items:center;">
+      <div class="col gap-md">
+        <h2 class="c-dark">AI Tools<br>ท่วมตลาด</h2>
+        <p class="c-olive">นักเรียนมัธยมปัจจุบันใช้ ChatGPT, Gemini, Claude ในชีวิตประจำวันอยู่แล้ว — โรงเรียนไม่สามารถ "ปิด" AI ได้อีกต่อไป</p>
+        <div class="col gap-xs">
+          <div class="step-row"><div class="num-circle nc-coral" style="font-size:var(--small-size);">→</div><p class="c-olive" style="font-size:var(--small-size);">AI ฟรีระดับ top ได้แก่ Claude, Gemini, ChatGPT</p></div>
+          <div class="step-row"><div class="num-circle nc-coral" style="font-size:var(--small-size);">→</div><p class="c-olive" style="font-size:var(--small-size);">ใช้ผ่านมือถือ — ไม่ต้องใช้ laptop ของโรงเรียน</p></div>
+          <div class="step-row"><div class="num-circle nc-coral" style="font-size:var(--small-size);">→</div><p class="c-olive" style="font-size:var(--small-size);">เด็กแชร์ prompt ให้กันผ่าน social media</p></div>
+        </div>
+      </div>
+      <div class="col gap-sm" style="align-items:center;">
+        <p class="label" style="color:var(--stone-gray);margin-bottom:4px;">นักศึกษาที่ใช้ AI ช่วยทำงาน (Stanford 2024)</p>
+        <div style="width:100%;max-width:min(38vw,360px);aspect-ratio:1;position:relative;">
+          <canvas id="chart-usage"></canvas>
+        </div>
+        <p class="c-olive" style="font-size:var(--small-size);text-align:center;">AI adoption เร็วกว่า social media <strong style="color:var(--terracotta);">3×</strong></p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">8 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 9 — REALITY 2 DETAIL (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Reality 2 detail">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal tag tag-error">Reality 2</div>
+    <div class="reveal grid2" style="gap:clamp(1rem,3vw,3rem);align-items:center;">
+      <div class="col gap-md">
+        <h2 class="c-dark">Policy<br>ว่างเปล่า</h2>
+        <p class="c-olive">ไม่มี policy = เด็กใช้ตามใจ, ครูสับสน, ผู้ปกครองกังวล — ทุกฝ่ายเดาเอาเอง</p>
+        <div class="col gap-xs">
+          <div class="card-error row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--error);font-size:1.1rem;flex-shrink:0;">✗</span>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);">ครูคนละมาตรฐาน — บางคนห้าม บางคนอนุญาต</p>
+          </div>
+          <div class="card-error row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--error);font-size:1.1rem;flex-shrink:0;">✗</span>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);">เด็กไม่รู้ว่าอะไร "โกง" อะไร "ไม่โกง"</p>
+          </div>
+          <div class="card-error row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--error);font-size:1.1rem;flex-shrink:0;">✗</span>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);">ผอ.รับผิดชอบเมื่อเกิดปัญหา โดยไม่มีกรอบรองรับ</p>
+          </div>
+        </div>
+      </div>
+      <div class="col gap-sm" style="align-items:center;">
+        <p class="label" style="color:var(--stone-gray);margin-bottom:4px;">โรงเรียนที่มี AI Policy (UNESCO 2024)</p>
+        <div style="width:100%;max-width:min(38vw,360px);aspect-ratio:1;position:relative;">
+          <canvas id="chart-policy"></canvas>
+        </div>
+        <p class="c-olive" style="font-size:var(--small-size);text-align:center;">Policy v0 แค่ <strong style="color:var(--terracotta);">1 หน้า</strong> ก็ดีกว่าไม่มีเลย</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">9 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 10 — REALITY 3 DETAIL (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Reality 3 detail">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal tag tag-error">Reality 3</div>
+    <div class="reveal grid2" style="gap:clamp(1rem,3vw,3rem);align-items:center;">
+      <div class="col gap-md">
+        <h2 class="c-dark">ครู<br>ขาดทักษะ AI</h2>
+        <p class="c-olive">ไม่ใช่ความผิดครู — ระบบไม่เคยเตรียม ครูให้พร้อมรับ AI มาก่อน</p>
+        <div class="col gap-xs">
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span class="c-terra" style="font-size:1.1rem;flex-shrink:0;">①</span>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);">ครู 65% ไม่มั่นใจในการสอนเรื่อง AI (OECD 2024)</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span class="c-terra" style="font-size:1.1rem;flex-shrink:0;">②</span>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);">หลักสูตรครูส่วนใหญ่ยังไม่มี AI Literacy</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span class="c-terra" style="font-size:1.1rem;flex-shrink:0;">③</span>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);">เด็กรุ่นใหม่รู้จัก AI มากกว่าครูที่สอนอยู่</p>
+          </div>
+        </div>
+      </div>
+      <div class="col gap-sm">
+        <div class="card-terra col gap-xs" style="padding:clamp(1rem,2vw,2rem);">
+          <h4 class="c-dark" style="margin-bottom:0.3rem;">วิธีแก้: Champions Model</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">แทนที่จะฝึกทุกคนพร้อมกัน → เลือก Champion 5 คน ให้เขาถ่ายทอดต่อ<br>1 Champion สามารถ upskill ครู ~10 คนใน 6 เดือน</p>
+        </div>
+        <div class="quote-bar">
+          <p class="c-olive" style="font-size:var(--small-size);font-style:italic;">"เริ่มจากครูที่อยากเปลี่ยน ไม่ใช่ครูที่เก่งที่สุด"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">10 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 11 — 4 GLOBAL MODELS (dark) + RADAR CHART
+     ============================================================ -->
+<section class="slide slide-dark" aria-label="4 Global AI School Models">
+  <div class="slide-content" style="padding:var(--slide-padding);">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,3rem);height:100%;align-items:center;max-width:min(95vw,1200px);margin:0 auto;width:100%;">
+      <!-- Left: title + model list -->
+      <div class="col gap-md">
+        <div class="reveal col gap-xs">
+          <div class="label" style="color:var(--terracotta);">Block 1.2</div>
+          <h2 class="c-ivory" style="line-height:1.15;">4 Models<br>โรงเรียน AI ทั่วโลก</h2>
+          <p class="c-silver" style="font-size:var(--body-size);">เลือก model ที่เหมาะกับโรงเรียน — ไม่มี model ไหนผิด แต่ละแบบมีจุดแข็ง</p>
+        </div>
+        <div class="reveal col gap-xs">
+          <div class="card-dark row gap-sm" style="align-items:center;border-left:3px solid var(--terracotta) !important;">
+            <div class="num-circle nc-terra" style="flex-shrink:0;">1</div>
+            <div><h4 class="c-ivory" style="font-size:var(--body-size);">AI-Integrated</h4><p class="c-silver" style="font-size:var(--small-size);">AI ทุกวิชา · Policy สมบูรณ์ · 🇸🇬 Singapore</p></div>
+          </div>
+          <div class="card-dark row gap-sm" style="align-items:center;border-left:3px solid var(--coral) !important;">
+            <div class="num-circle nc-coral" style="flex-shrink:0;">2</div>
+            <div><h4 class="c-ivory" style="font-size:var(--body-size);">AI-Supported <span class="tag tag-terra" style="font-size:calc(var(--label-size)*0.9);margin-left:4px;">🎯 Target</span></h4><p class="c-silver" style="font-size:var(--small-size);">บางวิชา · Policy พื้นฐาน · ส่วนใหญ่ไทย</p></div>
+          </div>
+          <div class="card-dark row gap-sm" style="align-items:center;border-left:3px solid var(--warm-sand) !important;">
+            <div class="num-circle nc-sand" style="flex-shrink:0;">3</div>
+            <div><h4 class="c-ivory" style="font-size:var(--body-size);">AI-Aware</h4><p class="c-silver" style="font-size:var(--small-size);">รู้จัก AI แต่ยังไม่มีแผน · ยังไม่มี Policy</p></div>
+          </div>
+          <div class="card-dark row gap-sm" style="align-items:center;border-left:3px solid rgba(255,255,255,0.15) !important;">
+            <div class="num-circle nc-dark" style="flex-shrink:0;">4</div>
+            <div><h4 class="c-ivory" style="font-size:var(--body-size);">AI-Absent</h4><p class="c-silver" style="font-size:var(--small-size);">ไม่มี AI หรือห้ามใช้ · ความเสี่ยงสูง</p></div>
+          </div>
+        </div>
+      </div>
+      <!-- Right: Radar chart -->
+      <div class="reveal col gap-xs" style="align-items:center;">
+        <p class="label" style="color:var(--stone-gray);margin-bottom:4px;">เปรียบเทียบ 4 มิติ</p>
+        <div style="width:100%;max-width:min(42vw,480px);aspect-ratio:1;position:relative;">
+          <canvas id="chart-models"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num slide-num-light">11 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 12 — MODEL 1: AI-INTEGRATED (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Model 1: AI-Integrated">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal row gap-sm" style="align-items:center;"><div class="num-circle nc-terra">1</div><div class="col gap-xs"><div class="label c-terra">Model 1 of 4</div><h2 class="c-dark">AI-Integrated School</h2></div></div>
+    <div class="reveal grid2" style="gap:clamp(1rem,2vw,2rem);">
+      <div class="col gap-sm">
+        <p class="c-olive">AI ถักทอเข้าทุกวิชาและกระบวนการโรงเรียน มี policy ชัดเจน ครูทุกคนเป็น AI-literate</p>
+        <div class="card-terra col gap-xs">
+          <h4 class="c-dark">จุดแข็ง</h4>
+          <div class="col gap-xs">
+            <div class="step-row"><span class="c-terra">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">เด็กได้เรียนรู้ AI อย่างมีแนวทาง</p></div>
+            <div class="step-row"><span class="c-terra">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">ครูมั่นใจ รู้ว่าทำอะไรได้ อะไรไม่ได้</p></div>
+            <div class="step-row"><span class="c-terra">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">ผู้ปกครองเข้าใจและสนับสนุน</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col gap-sm">
+        <div class="card col gap-xs">
+          <h4 class="c-dark">ตัวอย่างโรงเรียน</h4>
+          <div class="step-row gap-sm"><span>🇸🇬</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">Singapore American School — AI Literacy K-12</p></div>
+          <div class="step-row gap-sm"><span>🇺🇸</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">Khan Lab School — AI tutor (Khanmigo)</p></div>
+          <div class="step-row gap-sm"><span>🇹🇭</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">รร.มหิดลวิทยานุสรณ์ — Project-based + AI</p></div>
+        </div>
+        <div class="card-sand col gap-xs">
+          <h4 class="c-dark">ต้องใช้เวลา</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">12–24 เดือน — เป็น destination ไม่ใช่ starting point</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">12 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 13 — MODEL 2: AI-SUPPORTED (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Model 2: AI-Supported">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal row gap-sm" style="align-items:center;"><div class="num-circle nc-coral">2</div><div class="col gap-xs"><div class="label c-coral">Model 2 of 4</div><h2 class="c-dark">AI-Supported School</h2></div></div>
+    <div class="reveal grid2" style="gap:clamp(1rem,2vw,2rem);">
+      <div class="col gap-sm">
+        <p class="c-olive">AI ช่วยงานธุรการ + ครูบางส่วนใช้ในห้องเรียน มี policy พื้นฐาน กำลังสร้าง Champions</p>
+        <div class="card-terra col gap-xs">
+          <h4 class="c-dark" style="color:var(--coral) !important;">🎯 Target ของ Workshop นี้</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">หลังจบ workshop — โรงเรียนของคุณควรอยู่ที่ระดับนี้ภายใน 6 เดือน</p>
+        </div>
+        <div class="col gap-xs">
+          <div class="step-row"><span class="c-terra">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">มี AI Policy v1 (อัปเดตจาก v0 หลัง workshop)</p></div>
+          <div class="step-row"><span class="c-terra">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">มี Champions ทำงานจริง 3–5 คน</p></div>
+          <div class="step-row"><span class="c-terra">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">ครู 30%+ ใช้ AI ในการสอนอย่างสม่ำเสมอ</p></div>
+        </div>
+      </div>
+      <div class="col gap-sm">
+        <div class="card col gap-xs">
+          <h4 class="c-dark">ตัวอย่างในไทย</h4>
+          <div class="step-row gap-sm"><span>🏫</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">รร.สาธิตจุฬาฯ ฝ่ายมัธยม</p></div>
+          <div class="step-row gap-sm"><span>🏫</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">รร.กำเนิดวิทย์ — STEM + AI integration</p></div>
+        </div>
+        <div class="card-sand col gap-xs">
+          <h4 class="c-dark">ใช้เวลา</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">6–12 เดือน — เป็น realistic goal หลัง workshop นี้</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">13 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 14 — MODEL 3 & 4 (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Models 3 and 4">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Models 3 & 4</div>
+      <h2 class="c-dark">AI-Aware &amp; AI-Absent</h2>
+    </div>
+    <div class="reveal grid2" style="gap:clamp(1rem,2vw,2rem);">
+      <div class="col gap-sm">
+        <div class="row gap-sm" style="align-items:center;"><div class="num-circle nc-sand">3</div><h3 class="c-dark">AI-Aware</h3></div>
+        <div class="card col gap-sm">
+          <p class="c-olive" style="font-size:var(--small-size);">ผู้บริหารรู้จัก AI แต่ยังไม่มีแผนชัดเจน ครูใช้ส่วนตัวบ้าง ไม่มี policy</p>
+          <div class="divider"></div>
+          <div class="col gap-xs">
+            <div class="step-row"><span class="c-terra">→</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);"><strong>ก้าวต่อไป:</strong> เข้า workshop นี้ + ร่าง policy v0</p></div>
+            <div class="step-row"><span class="c-terra">→</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">เลือก Champions แรก 2–3 คน</p></div>
+            <div class="step-row"><span class="c-terra">→</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">เวลา: 3–6 เดือน ไปถึง AI-Supported</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col gap-sm">
+        <div class="row gap-sm" style="align-items:center;"><div class="num-circle nc-dark">4</div><h3 class="c-dark">AI-Absent</h3></div>
+        <div class="card col gap-sm" style="border-color:rgba(181,51,51,0.2) !important;">
+          <p class="c-olive" style="font-size:var(--small-size);">ไม่มี AI เลย หรือห้ามอย่างเป็นทางการ — เด็กยังใช้อยู่แต่แอบๆ</p>
+          <div class="divider"></div>
+          <div class="col gap-xs">
+            <div class="step-row"><span style="color:var(--error);">⚠</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">ความเสี่ยง: เด็กใช้ AI โดยไม่มี guidance</p></div>
+            <div class="step-row"><span style="color:var(--error);">⚠</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">เด็กเสียเปรียบในระยะยาวเมื่อเข้าตลาดงาน</p></div>
+            <div class="step-row"><span class="c-terra">→</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">เริ่มจาก policy ก่อน — ไม่ต้องพร้อม 100%</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal card-terra row gap-sm" style="align-items:center;">
+      <span class="c-terra" style="font-size:1.1rem;flex-shrink:0;">💡</span>
+      <p class="c-olive" style="font-size:var(--small-size);">ไม่ว่าคุณอยู่ที่ model ไหน — workshop นี้ออกแบบมาให้ทุก model ได้ประโยชน์</p>
+    </div>
+  </div>
+  <span class="slide-num">14 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 15 — MODEL SELECTION ACTIVITY (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Model selection">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,900px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">คุณอยู่ที่ไหน?</div>
+      <h2 class="c-dark">ประเมินโรงเรียนตัวเอง</h2>
+    </div>
+    <div class="reveal col gap-sm">
+      <p class="c-olive">ก่อน Activity 1 — ให้แต่ละทีมระบุว่าโรงเรียนของตัวเองอยู่ที่ Model ใด และ <em>ทำไม</em></p>
+      <div class="grid2" style="gap:clamp(0.6rem,1vw,1rem);">
+        <div class="card row gap-sm" style="align-items:center;"><div class="num-circle nc-terra" style="font-size:var(--small-size);width:clamp(22px,2.5vw,32px);height:clamp(22px,2.5vw,32px);">1</div><p style="font-size:var(--small-size);color:var(--charcoal-warm);">AI-Integrated — AI ทุกวิชา มี policy สมบูรณ์</p></div>
+        <div class="card row gap-sm" style="align-items:center;"><div class="num-circle nc-coral" style="font-size:var(--small-size);width:clamp(22px,2.5vw,32px);height:clamp(22px,2.5vw,32px);">2</div><p style="font-size:var(--small-size);color:var(--charcoal-warm);">AI-Supported — บางวิชา มี policy พื้นฐาน</p></div>
+        <div class="card row gap-sm" style="align-items:center;"><div class="num-circle nc-sand" style="font-size:var(--small-size);width:clamp(22px,2.5vw,32px);height:clamp(22px,2.5vw,32px);">3</div><p style="font-size:var(--small-size);color:var(--charcoal-warm);">AI-Aware — รู้จัก AI แต่ยังไม่มีแผน</p></div>
+        <div class="card row gap-sm" style="align-items:center;"><div class="num-circle nc-dark" style="font-size:var(--small-size);width:clamp(22px,2.5vw,32px);height:clamp(22px,2.5vw,32px);">4</div><p style="font-size:var(--small-size);color:var(--charcoal-warm);">AI-Absent — ยังไม่มี AI ในโรงเรียน</p></div>
+      </div>
+      <div class="card-terra row gap-sm" style="align-items:flex-start;">
+        <span class="c-terra" style="font-size:1rem;flex-shrink:0;">📌</span>
+        <p class="c-olive" style="font-size:var(--small-size);">จดบันทึก model ของคุณไว้ใน Workshop Notebook — จะใช้เปรียบเทียบกับ 6 เดือนต่อมา</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">15 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 16 — ACTIVITY 1 INTRO (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Activity 1 intro">
+  <div class="slide-content center col gap-md" style="align-items:center;max-width:min(85vw,900px);margin:0 auto;">
+    <div class="reveal tag tag-terra">Activity 1</div>
+    <h1 class="reveal c-ivory" style="text-align:center;">AI Readiness<br><span class="c-terra">Assessment</span></h1>
+    <p class="reveal c-silver" style="font-size:var(--body-size);text-align:center;max-width:min(65vw,580px);">ประเมินความพร้อม AI ของโรงเรียนคุณ</p>
+    <div class="reveal row gap-md" style="flex-wrap:wrap;justify-content:center;gap:clamp(0.5rem,1vw,1rem);">
+      <div class="card-dark col gap-xs" style="text-align:center;min-width:120px;align-items:center;">
+        <div class="big-stat" style="font-size:clamp(1.5rem,3vw,2.5rem);">10</div>
+        <p class="c-silver" style="font-size:var(--small-size);">คำถาม</p>
+      </div>
+      <div class="card-dark col gap-xs" style="text-align:center;min-width:120px;align-items:center;">
+        <div class="big-stat" style="font-size:clamp(1.5rem,3vw,2.5rem);">1–5</div>
+        <p class="c-silver" style="font-size:var(--small-size);">คะแนน/ข้อ</p>
+      </div>
+      <div class="card-dark col gap-xs" style="text-align:center;min-width:120px;align-items:center;">
+        <div class="big-stat" style="font-size:clamp(1.5rem,3vw,2.5rem);">15'</div>
+        <p class="c-silver" style="font-size:var(--small-size);">นาที</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num slide-num-light">16 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 17 — ACTIVITY 1 STEPS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Activity 1 steps">
+  <div class="slide-content" style="padding:var(--slide-padding);">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,3rem);height:100%;align-items:center;max-width:min(95vw,1100px);margin:0 auto;width:100%;">
+      <div class="col gap-xs">
+        <div class="reveal col gap-xs">
+          <div class="label c-terra">Activity 1 — ขั้นตอน</div>
+          <h2 class="c-dark" style="font-size:var(--h3-size);line-height:1.2;">วิธีทำ AI Readiness Assessment</h2>
+        </div>
+        <div class="reveal col" style="gap:clamp(0.3rem,0.7vw,0.7rem);">
+          <div class="step-row gap-sm">
+            <div class="num-circle nc-terra">1</div>
+            <div class="card" style="flex:1;padding:clamp(0.5rem,0.9vw,0.9rem) clamp(0.7rem,1.2vw,1.2rem);"><h4 class="c-dark">ทำแยกกัน (5 นาที)</h4><p class="c-olive" style="font-size:var(--small-size);">ผอ. และครูแกนนำให้คะแนน 1–5 ใน 10 หัวข้อ โดยไม่ดูกัน</p></div>
+          </div>
+          <div class="step-row gap-sm">
+            <div class="num-circle nc-terra">2</div>
+            <div class="card" style="flex:1;padding:clamp(0.5rem,0.9vw,0.9rem) clamp(0.7rem,1.2vw,1.2rem);"><h4 class="c-dark">10 หัวข้อที่ประเมิน</h4><p class="c-olive" style="font-size:var(--small-size);">AI Policy · Staff Training · Parent Comms · Data Privacy · Vision · Tools Usage · Academic Integrity · Budget · Student Guidance · Review</p></div>
+          </div>
+          <div class="step-row gap-sm">
+            <div class="num-circle nc-terra">3</div>
+            <div class="card" style="flex:1;padding:clamp(0.5rem,0.9vw,0.9rem) clamp(0.7rem,1.2vw,1.2rem);"><h4 class="c-dark">เปรียบเทียบ (10 นาที)</h4><p class="c-olive" style="font-size:var(--small-size);">ดูว่า ผอ. vs ครู ต่างกันตรงไหน — ช่องว่างคือ blind spot ที่ต้องแก้</p></div>
+          </div>
+          <div class="step-row gap-sm">
+            <div class="num-circle nc-terra">4</div>
+            <div class="card" style="flex:1;padding:clamp(0.5rem,0.9vw,0.9rem) clamp(0.7rem,1.2vw,1.2rem);"><h4 class="c-dark">บันทึกคะแนน (max 50)</h4><p class="c-olive" style="font-size:var(--small-size);">บันทึกไว้เพื่อ track พัฒนาการใน 6 เดือน</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal col gap-xs" style="align-items:center;">
+        <p class="label" style="color:var(--stone-gray);margin-bottom:4px;">ตัวอย่าง: ผอ. vs ครูแกนนำ</p>
+        <div style="width:100%;max-width:min(42vw,440px);aspect-ratio:1;position:relative;">
+          <canvas id="chart-readiness"></canvas>
+        </div>
+        <p class="c-olive" style="font-size:var(--small-size);text-align:center;">ช่องว่างระหว่างเส้น = Blind Spot ที่ต้องแก้</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">17 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 18 — ASSESSMENT WELCOME (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Assessment welcome">
+  <div class="deco-ring" style="width:500px;height:500px;top:-120px;right:-120px;border-color:rgba(201,100,66,0.08);"></div>
+  <div class="deco-ring" style="width:300px;height:300px;bottom:-60px;left:-60px;border-color:rgba(201,100,66,0.06);"></div>
+  <div class="slide-content center gap-lg" style="max-width:min(80vw,700px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-sm" style="align-items:center;">
+      <div class="tag tag-terra">Activity 1 · แบบประเมิน</div>
+      <h1 class="c-ivory" style="text-align:center;">AI Readiness<br><span class="c-terra">Assessment</span></h1>
+      <p class="c-silver" style="text-align:center;font-size:var(--body-size);max-width:min(60vw,480px);">ประเมินความพร้อม AI ของโรงเรียนคุณใน 10 มิติ</p>
+    </div>
+    <div class="reveal row gap-md" style="justify-content:center;">
+      <div class="card-dark col gap-xs" style="align-items:center;text-align:center;padding:clamp(1rem,2vw,1.5rem) clamp(1.5rem,3vw,2.5rem);">
+        <span style="font-family:var(--font-serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:500;color:var(--terracotta);line-height:1;">10</span>
+        <p class="c-silver" style="font-size:var(--small-size);">หัวข้อ</p>
+      </div>
+      <div class="card-dark col gap-xs" style="align-items:center;text-align:center;padding:clamp(1rem,2vw,1.5rem) clamp(1.5rem,3vw,2.5rem);">
+        <span style="font-family:var(--font-serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:500;color:var(--terracotta);line-height:1;">50</span>
+        <p class="c-silver" style="font-size:var(--small-size);">คะแนนสูงสุด</p>
+      </div>
+      <div class="card-dark col gap-xs" style="align-items:center;text-align:center;padding:clamp(1rem,2vw,1.5rem) clamp(1.5rem,3vw,2.5rem);">
+        <span style="font-family:var(--font-serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:500;color:var(--terracotta);line-height:1;">~5'</span>
+        <p class="c-silver" style="font-size:var(--small-size);">นาที</p>
+      </div>
+    </div>
+    <p class="reveal c-silver" style="font-size:var(--small-size);opacity:0.6;">เลื่อนลงเพื่อเริ่ม ↓</p>
+  </div>
+  <span class="slide-num">18 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 19 — ASSESSMENT REGISTRATION (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Assessment registration">
+  <div class="slide-content col gap-lg" style="max-width:min(90vw,580px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">ก่อนเริ่ม</div>
+      <h2 class="c-dark">แนะนำตัวก่อน</h2>
+      <p class="c-olive">กรอกข้อมูลเพื่อบันทึกผลและสร้างรายงาน</p>
+    </div>
+    <div class="reveal col gap-md" style="width:100%;">
+      <div class="col gap-xs">
+        <label class="label c-stone" for="assess-name">ชื่อ-นามสกุล</label>
+        <input type="text" id="assess-name" class="assess-input" placeholder="เช่น นายสมชาย ใจดี" autocomplete="name"
+          onkeydown="event.stopPropagation()" oninput="saveAssessInfo()" />
+      </div>
+      <div class="col gap-xs">
+        <label class="label c-stone" for="assess-school">โรงเรียน</label>
+        <input type="text" id="assess-school" class="assess-input" placeholder="เช่น โรงเรียนสาธิต มหาวิทยาลัยเกษตร" autocomplete="organization"
+          onkeydown="event.stopPropagation()" oninput="saveAssessInfo()" />
+      </div>
+      <div class="col gap-xs">
+        <label class="label c-stone">บทบาท</label>
+        <div class="row gap-xs" style="flex-wrap:wrap;">
+          <button class="role-btn" data-role="ผู้อำนวยการ"    onclick="selectRole(this)">ผู้อำนวยการ</button>
+          <button class="role-btn" data-role="รองผู้อำนวยการ" onclick="selectRole(this)">รองผู้อำนวยการ</button>
+          <button class="role-btn" data-role="ครูแกนนำ"       onclick="selectRole(this)">ครูแกนนำ</button>
+          <button class="role-btn" data-role="ครูผู้สอน"      onclick="selectRole(this)">ครูผู้สอน</button>
+        </div>
+      </div>
+    </div>
+    <p class="reveal label c-stone">กรอกเสร็จแล้ว เลื่อนลงเพื่อเริ่มประเมิน ↓</p>
+  </div>
+  <span class="slide-num">19 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 20 — ASSESSMENT Q1: AI POLICY (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Assessment: AI Policy">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,660px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs" style="width:100%;">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <span class="label c-terra">หัวข้อที่ 1 / 10</span>
+        <span class="label c-stone assess-name-tag">—</span>
+      </div>
+      <div class="assess-progress"><div class="assess-progress-fill" style="width:10%;"></div></div>
+    </div>
+    <div class="reveal col gap-sm">
+      <h2 class="c-dark">AI Policy</h2>
+      <div class="card-terra col gap-xs">
+        <p class="label c-terra">ให้คะแนนตามสถานการณ์จริงของโรงเรียน</p>
+        <p style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;color:var(--deep-dark);line-height:1.4;">โรงเรียนมีนโยบาย AI เป็นลายลักษณ์อักษร และครูทุกคนรับรู้-ปฏิบัติตาม</p>
+      </div>
+    </div>
+    <div class="reveal col gap-xs" style="align-self:flex-start;">
+      <div class="score-row" id="scores-ai-policy">
+        <button class="score-btn" data-topic="ai-policy" data-score="0" onclick="selectScore(this)">0</button>
+        <button class="score-btn" data-topic="ai-policy" data-score="1" onclick="selectScore(this)">1</button>
+        <button class="score-btn" data-topic="ai-policy" data-score="2" onclick="selectScore(this)">2</button>
+        <button class="score-btn" data-topic="ai-policy" data-score="3" onclick="selectScore(this)">3</button>
+        <button class="score-btn" data-topic="ai-policy" data-score="4" onclick="selectScore(this)">4</button>
+        <button class="score-btn" data-topic="ai-policy" data-score="5" onclick="selectScore(this)">5</button>
+      </div>
+      <div class="score-labels"><span>ไม่มีเลย</span><span>ดีพอใช้</span><span>ยอดเยี่ยม</span></div>
+    </div>
+  </div>
+  <span class="slide-num">20 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 21 — ASSESSMENT Q2: STAFF TRAINING (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Assessment: Staff Training">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,660px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs" style="width:100%;">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <span class="label c-terra">หัวข้อที่ 2 / 10</span>
+        <span class="label c-stone assess-name-tag">—</span>
+      </div>
+      <div class="assess-progress"><div class="assess-progress-fill" style="width:20%;"></div></div>
+    </div>
+    <div class="reveal col gap-sm">
+      <h2 class="c-dark">Staff Training</h2>
+      <div class="card-terra col gap-xs">
+        <p class="label c-terra">ให้คะแนนตามสถานการณ์จริงของโรงเรียน</p>
+        <p style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;color:var(--deep-dark);line-height:1.4;">ครูได้รับการอบรมหรือพัฒนาทักษะการใช้ AI ในการเรียนการสอนอย่างน้อยปีละ 1 ครั้ง</p>
+      </div>
+    </div>
+    <div class="reveal col gap-xs" style="align-self:flex-start;">
+      <div class="score-row" id="scores-staff-training">
+        <button class="score-btn" data-topic="staff-training" data-score="0" onclick="selectScore(this)">0</button>
+        <button class="score-btn" data-topic="staff-training" data-score="1" onclick="selectScore(this)">1</button>
+        <button class="score-btn" data-topic="staff-training" data-score="2" onclick="selectScore(this)">2</button>
+        <button class="score-btn" data-topic="staff-training" data-score="3" onclick="selectScore(this)">3</button>
+        <button class="score-btn" data-topic="staff-training" data-score="4" onclick="selectScore(this)">4</button>
+        <button class="score-btn" data-topic="staff-training" data-score="5" onclick="selectScore(this)">5</button>
+      </div>
+      <div class="score-labels"><span>ไม่มีเลย</span><span>ดีพอใช้</span><span>ยอดเยี่ยม</span></div>
+    </div>
+  </div>
+  <span class="slide-num">21 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 22 — ASSESSMENT Q3: PARENT COMMS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Assessment: Parent Comms">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,660px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs" style="width:100%;">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <span class="label c-terra">หัวข้อที่ 3 / 10</span>
+        <span class="label c-stone assess-name-tag">—</span>
+      </div>
+      <div class="assess-progress"><div class="assess-progress-fill" style="width:30%;"></div></div>
+    </div>
+    <div class="reveal col gap-sm">
+      <h2 class="c-dark">Parent Comms</h2>
+      <div class="card-terra col gap-xs">
+        <p class="label c-terra">ให้คะแนนตามสถานการณ์จริงของโรงเรียน</p>
+        <p style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;color:var(--deep-dark);line-height:1.4;">ผู้ปกครองได้รับข้อมูลชัดเจนเกี่ยวกับนโยบาย AI และวิธีที่โรงเรียนดูแลบุตรหลาน</p>
+      </div>
+    </div>
+    <div class="reveal col gap-xs" style="align-self:flex-start;">
+      <div class="score-row" id="scores-parent-comms">
+        <button class="score-btn" data-topic="parent-comms" data-score="0" onclick="selectScore(this)">0</button>
+        <button class="score-btn" data-topic="parent-comms" data-score="1" onclick="selectScore(this)">1</button>
+        <button class="score-btn" data-topic="parent-comms" data-score="2" onclick="selectScore(this)">2</button>
+        <button class="score-btn" data-topic="parent-comms" data-score="3" onclick="selectScore(this)">3</button>
+        <button class="score-btn" data-topic="parent-comms" data-score="4" onclick="selectScore(this)">4</button>
+        <button class="score-btn" data-topic="parent-comms" data-score="5" onclick="selectScore(this)">5</button>
+      </div>
+      <div class="score-labels"><span>ไม่มีเลย</span><span>ดีพอใช้</span><span>ยอดเยี่ยม</span></div>
+    </div>
+  </div>
+  <span class="slide-num">22 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 23 — ASSESSMENT Q4: DATA PRIVACY (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Assessment: Data Privacy">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,660px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs" style="width:100%;">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <span class="label c-terra">หัวข้อที่ 4 / 10</span>
+        <span class="label c-stone assess-name-tag">—</span>
+      </div>
+      <div class="assess-progress"><div class="assess-progress-fill" style="width:40%;"></div></div>
+    </div>
+    <div class="reveal col gap-sm">
+      <h2 class="c-dark">Data Privacy</h2>
+      <div class="card-terra col gap-xs">
+        <p class="label c-terra">ให้คะแนนตามสถานการณ์จริงของโรงเรียน</p>
+        <p style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;color:var(--deep-dark);line-height:1.4;">มีมาตรการชัดเจนป้องกันข้อมูลส่วนตัวนักเรียนไม่ให้รั่วไหลผ่าน AI</p>
+      </div>
+    </div>
+    <div class="reveal col gap-xs" style="align-self:flex-start;">
+      <div class="score-row" id="scores-data-privacy">
+        <button class="score-btn" data-topic="data-privacy" data-score="0" onclick="selectScore(this)">0</button>
+        <button class="score-btn" data-topic="data-privacy" data-score="1" onclick="selectScore(this)">1</button>
+        <button class="score-btn" data-topic="data-privacy" data-score="2" onclick="selectScore(this)">2</button>
+        <button class="score-btn" data-topic="data-privacy" data-score="3" onclick="selectScore(this)">3</button>
+        <button class="score-btn" data-topic="data-privacy" data-score="4" onclick="selectScore(this)">4</button>
+        <button class="score-btn" data-topic="data-privacy" data-score="5" onclick="selectScore(this)">5</button>
+      </div>
+      <div class="score-labels"><span>ไม่มีเลย</span><span>ดีพอใช้</span><span>ยอดเยี่ยม</span></div>
+    </div>
+  </div>
+  <span class="slide-num">23 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 24 — ASSESSMENT Q5: VISION (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Assessment: Vision">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,660px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs" style="width:100%;">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <span class="label c-terra">หัวข้อที่ 5 / 10</span>
+        <span class="label c-stone assess-name-tag">—</span>
+      </div>
+      <div class="assess-progress"><div class="assess-progress-fill" style="width:50%;"></div></div>
+    </div>
+    <div class="reveal col gap-sm">
+      <h2 class="c-dark">Vision</h2>
+      <div class="card-terra col gap-xs">
+        <p class="label c-terra">ให้คะแนนตามสถานการณ์จริงของโรงเรียน</p>
+        <p style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;color:var(--deep-dark);line-height:1.4;">ผู้นำโรงเรียนมีวิสัยทัศน์ชัดเจนเกี่ยวกับ AI และสื่อสารทิศทางให้ทีมเข้าใจ</p>
+      </div>
+    </div>
+    <div class="reveal col gap-xs" style="align-self:flex-start;">
+      <div class="score-row" id="scores-vision">
+        <button class="score-btn" data-topic="vision" data-score="0" onclick="selectScore(this)">0</button>
+        <button class="score-btn" data-topic="vision" data-score="1" onclick="selectScore(this)">1</button>
+        <button class="score-btn" data-topic="vision" data-score="2" onclick="selectScore(this)">2</button>
+        <button class="score-btn" data-topic="vision" data-score="3" onclick="selectScore(this)">3</button>
+        <button class="score-btn" data-topic="vision" data-score="4" onclick="selectScore(this)">4</button>
+        <button class="score-btn" data-topic="vision" data-score="5" onclick="selectScore(this)">5</button>
+      </div>
+      <div class="score-labels"><span>ไม่มีเลย</span><span>ดีพอใช้</span><span>ยอดเยี่ยม</span></div>
+    </div>
+  </div>
+  <span class="slide-num">24 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 25 — ASSESSMENT Q6: TOOLS USAGE (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Assessment: Tools Usage">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,660px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs" style="width:100%;">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <span class="label c-terra">หัวข้อที่ 6 / 10</span>
+        <span class="label c-stone assess-name-tag">—</span>
+      </div>
+      <div class="assess-progress"><div class="assess-progress-fill" style="width:60%;"></div></div>
+    </div>
+    <div class="reveal col gap-sm">
+      <h2 class="c-dark">Tools Usage</h2>
+      <div class="card-terra col gap-xs">
+        <p class="label c-terra">ให้คะแนนตามสถานการณ์จริงของโรงเรียน</p>
+        <p style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;color:var(--deep-dark);line-height:1.4;">ครูและนักเรียนใช้ AI tools จริงในกิจกรรมการเรียนรู้ อย่างมีเป้าหมายชัดเจน</p>
+      </div>
+    </div>
+    <div class="reveal col gap-xs" style="align-self:flex-start;">
+      <div class="score-row" id="scores-tools-usage">
+        <button class="score-btn" data-topic="tools-usage" data-score="0" onclick="selectScore(this)">0</button>
+        <button class="score-btn" data-topic="tools-usage" data-score="1" onclick="selectScore(this)">1</button>
+        <button class="score-btn" data-topic="tools-usage" data-score="2" onclick="selectScore(this)">2</button>
+        <button class="score-btn" data-topic="tools-usage" data-score="3" onclick="selectScore(this)">3</button>
+        <button class="score-btn" data-topic="tools-usage" data-score="4" onclick="selectScore(this)">4</button>
+        <button class="score-btn" data-topic="tools-usage" data-score="5" onclick="selectScore(this)">5</button>
+      </div>
+      <div class="score-labels"><span>ไม่มีเลย</span><span>ดีพอใช้</span><span>ยอดเยี่ยม</span></div>
+    </div>
+  </div>
+  <span class="slide-num">25 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 26 — ASSESSMENT Q7: ACADEMIC INTEGRITY (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Assessment: Academic Integrity">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,660px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs" style="width:100%;">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <span class="label c-terra">หัวข้อที่ 7 / 10</span>
+        <span class="label c-stone assess-name-tag">—</span>
+      </div>
+      <div class="assess-progress"><div class="assess-progress-fill" style="width:70%;"></div></div>
+    </div>
+    <div class="reveal col gap-sm">
+      <h2 class="c-dark">Academic Integrity</h2>
+      <div class="card-terra col gap-xs">
+        <p class="label c-terra">ให้คะแนนตามสถานการณ์จริงของโรงเรียน</p>
+        <p style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;color:var(--deep-dark);line-height:1.4;">มีกฎชัดเจนเรื่องการใช้ AI ในงาน — อะไรทำได้ อะไรไม่ได้ และวิธีอ้างอิง</p>
+      </div>
+    </div>
+    <div class="reveal col gap-xs" style="align-self:flex-start;">
+      <div class="score-row" id="scores-academic-integrity">
+        <button class="score-btn" data-topic="academic-integrity" data-score="0" onclick="selectScore(this)">0</button>
+        <button class="score-btn" data-topic="academic-integrity" data-score="1" onclick="selectScore(this)">1</button>
+        <button class="score-btn" data-topic="academic-integrity" data-score="2" onclick="selectScore(this)">2</button>
+        <button class="score-btn" data-topic="academic-integrity" data-score="3" onclick="selectScore(this)">3</button>
+        <button class="score-btn" data-topic="academic-integrity" data-score="4" onclick="selectScore(this)">4</button>
+        <button class="score-btn" data-topic="academic-integrity" data-score="5" onclick="selectScore(this)">5</button>
+      </div>
+      <div class="score-labels"><span>ไม่มีเลย</span><span>ดีพอใช้</span><span>ยอดเยี่ยม</span></div>
+    </div>
+  </div>
+  <span class="slide-num">26 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 27 — ASSESSMENT Q8: BUDGET (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Assessment: Budget">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,660px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs" style="width:100%;">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <span class="label c-terra">หัวข้อที่ 8 / 10</span>
+        <span class="label c-stone assess-name-tag">—</span>
+      </div>
+      <div class="assess-progress"><div class="assess-progress-fill" style="width:80%;"></div></div>
+    </div>
+    <div class="reveal col gap-sm">
+      <h2 class="c-dark">Budget</h2>
+      <div class="card-terra col gap-xs">
+        <p class="label c-terra">ให้คะแนนตามสถานการณ์จริงของโรงเรียน</p>
+        <p style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;color:var(--deep-dark);line-height:1.4;">มีงบประมาณจัดสรรสำหรับพัฒนา AI ในโรงเรียน เช่น อุปกรณ์ การอบรมครู</p>
+      </div>
+    </div>
+    <div class="reveal col gap-xs" style="align-self:flex-start;">
+      <div class="score-row" id="scores-budget">
+        <button class="score-btn" data-topic="budget" data-score="0" onclick="selectScore(this)">0</button>
+        <button class="score-btn" data-topic="budget" data-score="1" onclick="selectScore(this)">1</button>
+        <button class="score-btn" data-topic="budget" data-score="2" onclick="selectScore(this)">2</button>
+        <button class="score-btn" data-topic="budget" data-score="3" onclick="selectScore(this)">3</button>
+        <button class="score-btn" data-topic="budget" data-score="4" onclick="selectScore(this)">4</button>
+        <button class="score-btn" data-topic="budget" data-score="5" onclick="selectScore(this)">5</button>
+      </div>
+      <div class="score-labels"><span>ไม่มีเลย</span><span>ดีพอใช้</span><span>ยอดเยี่ยม</span></div>
+    </div>
+  </div>
+  <span class="slide-num">27 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 28 — ASSESSMENT Q9: STUDENT GUIDANCE (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Assessment: Student Guidance">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,660px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs" style="width:100%;">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <span class="label c-terra">หัวข้อที่ 9 / 10</span>
+        <span class="label c-stone assess-name-tag">—</span>
+      </div>
+      <div class="assess-progress"><div class="assess-progress-fill" style="width:90%;"></div></div>
+    </div>
+    <div class="reveal col gap-sm">
+      <h2 class="c-dark">Student Guidance</h2>
+      <div class="card-terra col gap-xs">
+        <p class="label c-terra">ให้คะแนนตามสถานการณ์จริงของโรงเรียน</p>
+        <p style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;color:var(--deep-dark);line-height:1.4;">นักเรียนได้รับการสอนให้ใช้ AI อย่างถูกต้อง มีจริยธรรม และปลอดภัย</p>
+      </div>
+    </div>
+    <div class="reveal col gap-xs" style="align-self:flex-start;">
+      <div class="score-row" id="scores-student-guidance">
+        <button class="score-btn" data-topic="student-guidance" data-score="0" onclick="selectScore(this)">0</button>
+        <button class="score-btn" data-topic="student-guidance" data-score="1" onclick="selectScore(this)">1</button>
+        <button class="score-btn" data-topic="student-guidance" data-score="2" onclick="selectScore(this)">2</button>
+        <button class="score-btn" data-topic="student-guidance" data-score="3" onclick="selectScore(this)">3</button>
+        <button class="score-btn" data-topic="student-guidance" data-score="4" onclick="selectScore(this)">4</button>
+        <button class="score-btn" data-topic="student-guidance" data-score="5" onclick="selectScore(this)">5</button>
+      </div>
+      <div class="score-labels"><span>ไม่มีเลย</span><span>ดีพอใช้</span><span>ยอดเยี่ยม</span></div>
+    </div>
+  </div>
+  <span class="slide-num">28 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 29 — ASSESSMENT Q10: REVIEW (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Assessment: Review">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,660px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs" style="width:100%;">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <span class="label c-terra">หัวข้อที่ 10 / 10</span>
+        <span class="label c-stone assess-name-tag">—</span>
+      </div>
+      <div class="assess-progress"><div class="assess-progress-fill" style="width:100%;"></div></div>
+    </div>
+    <div class="reveal col gap-sm">
+      <h2 class="c-dark">Review Process</h2>
+      <div class="card-terra col gap-xs">
+        <p class="label c-terra">ให้คะแนนตามสถานการณ์จริงของโรงเรียน</p>
+        <p style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;color:var(--deep-dark);line-height:1.4;">มีการทบทวนนโยบาย AI ทุก 6 เดือน และปรับปรุงตามสถานการณ์ที่เปลี่ยนไป</p>
+      </div>
+    </div>
+    <div class="reveal col gap-xs" style="align-self:flex-start;">
+      <div class="score-row" id="scores-review">
+        <button class="score-btn" data-topic="review" data-score="0" onclick="selectScore(this)">0</button>
+        <button class="score-btn" data-topic="review" data-score="1" onclick="selectScore(this)">1</button>
+        <button class="score-btn" data-topic="review" data-score="2" onclick="selectScore(this)">2</button>
+        <button class="score-btn" data-topic="review" data-score="3" onclick="selectScore(this)">3</button>
+        <button class="score-btn" data-topic="review" data-score="4" onclick="selectScore(this)">4</button>
+        <button class="score-btn" data-topic="review" data-score="5" onclick="selectScore(this)">5</button>
+      </div>
+      <div class="score-labels"><span>ไม่มีเลย</span><span>ดีพอใช้</span><span>ยอดเยี่ยม</span></div>
+    </div>
+  </div>
+  <span class="slide-num">29 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 30 — ASSESSMENT RESULTS (dark)
+     ============================================================ -->
+<section class="slide slide-dark" id="assess-results" aria-label="Assessment results">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,900px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label" style="color:var(--terracotta);">ผลการประเมิน AI Readiness</div>
+      <div class="row gap-sm" style="align-items:center;flex-wrap:wrap;">
+        <h2 class="c-ivory">คะแนนของคุณ</h2>
+        <span class="label c-stone" id="result-name-display" style="font-weight:400;letter-spacing:0;text-transform:none;font-size:var(--small-size);">—</span>
+      </div>
+    </div>
+    <div class="reveal card-dark col gap-md" style="border-top:3px solid var(--terracotta) !important;">
+      <div class="row gap-lg" style="align-items:center;flex-wrap:wrap;">
+        <div class="col gap-xs">
+          <p class="label c-stone">คะแนนรวม</p>
+          <div class="row gap-xs" style="align-items:baseline;">
+            <span id="result-total" style="font-family:var(--font-serif);font-size:var(--title-size);font-weight:600;color:var(--terracotta);line-height:1;">0</span>
+            <span class="c-silver" style="font-size:var(--h3-size);font-family:var(--font-serif);">/ 50</span>
+          </div>
+        </div>
+        <div class="col gap-sm" style="flex:1;min-width:200px;">
+          <div class="result-bar-track"><div class="result-bar-fill" id="result-bar"></div></div>
+          <p class="c-silver" style="font-size:var(--small-size);" id="result-level">—</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal grid2" style="width:100%;gap:clamp(0.4rem,0.8vw,0.8rem);" id="result-categories"></div>
+  </div>
+  <span class="slide-num slide-num-light">30 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 19 — BLOCK 2 HEADER (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Block 2 header">
+  <div class="deco-dot-grid" style="inset:0;opacity:0.04;background-size:28px 28px;"></div>
+  <div class="slide-content center col gap-md" style="align-items:center;">
+    <div class="reveal tag tag-terra">Block 2 of 4</div>
+    <h1 class="reveal c-ivory" style="text-align:center;">AI Policy<br><span class="c-terra">Framework</span></h1>
+    <div class="reveal time-pill">⏱ 75 นาที &nbsp;·&nbsp; ร่าง AI Policy ของโรงเรียน 1 หน้า</div>
+    <p class="reveal c-silver" style="font-size:var(--body-size);text-align:center;max-width:min(70vw,600px);">Anatomy of AI Policy 7 ส่วน · Activity 2: Policy Sprint · Common Pitfalls 5 ข้อ</p>
+  </div>
+  <span class="slide-num slide-num-light">31 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 20 — ANATOMY OF POLICY OVERVIEW (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Anatomy of AI Policy">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Block 2.1</div>
+      <h2 class="c-dark">Anatomy of AI Policy — 7 ส่วน</h2>
+      <p class="c-olive" style="font-size:var(--body-size);">ทุก policy ที่ใช้งานได้จริงต้องมีครบทั้ง 7 ส่วนนี้</p>
+    </div>
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(0.3rem,0.6vw,0.6rem);width:100%;">
+      <div class="col gap-xs" style="align-items:center;text-align:center;">
+        <div class="num-circle nc-terra" style="margin:0 auto;">1</div>
+        <p style="font-size:var(--small-size);font-weight:600;color:var(--deep-dark);">Vision</p>
+        <p style="font-size:calc(var(--small-size)*0.85);color:var(--stone-gray);">มอง AI ยังไง</p>
+      </div>
+      <div class="col gap-xs" style="align-items:center;text-align:center;">
+        <div class="num-circle nc-terra" style="margin:0 auto;">2</div>
+        <p style="font-size:var(--small-size);font-weight:600;color:var(--deep-dark);">Acceptable Use</p>
+        <p style="font-size:calc(var(--small-size)*0.85);color:var(--stone-gray);">ใครใช้อะไรได้</p>
+      </div>
+      <div class="col gap-xs" style="align-items:center;text-align:center;">
+        <div class="num-circle nc-terra" style="margin:0 auto;">3</div>
+        <p style="font-size:var(--small-size);font-weight:600;color:var(--deep-dark);">Academic Integrity</p>
+        <p style="font-size:calc(var(--small-size)*0.85);color:var(--stone-gray);">กฎเรื่องลอก</p>
+      </div>
+      <div class="col gap-xs" style="align-items:center;text-align:center;">
+        <div class="num-circle nc-terra" style="margin:0 auto;">4</div>
+        <p style="font-size:var(--small-size);font-weight:600;color:var(--deep-dark);">Data Privacy</p>
+        <p style="font-size:calc(var(--small-size)*0.85);color:var(--stone-gray);">ข้อมูลเด็ก</p>
+      </div>
+      <div class="col gap-xs" style="align-items:center;text-align:center;">
+        <div class="num-circle nc-terra" style="margin:0 auto;">5</div>
+        <p style="font-size:var(--small-size);font-weight:600;color:var(--deep-dark);">Teacher Guidelines</p>
+        <p style="font-size:calc(var(--small-size)*0.85);color:var(--stone-gray);">ครูใช้ AI ยังไง</p>
+      </div>
+      <div class="col gap-xs" style="align-items:center;text-align:center;">
+        <div class="num-circle nc-terra" style="margin:0 auto;">6</div>
+        <p style="font-size:var(--small-size);font-weight:600;color:var(--deep-dark);">Parent Comms</p>
+        <p style="font-size:calc(var(--small-size)*0.85);color:var(--stone-gray);">แจ้งผู้ปกครอง</p>
+      </div>
+      <div class="col gap-xs" style="align-items:center;text-align:center;">
+        <div class="num-circle nc-terra" style="margin:0 auto;">7</div>
+        <p style="font-size:var(--small-size);font-weight:600;color:var(--deep-dark);">Review Process</p>
+        <p style="font-size:calc(var(--small-size)*0.85);color:var(--stone-gray);">review เมื่อไหร่</p>
+      </div>
+    </div>
+    <div class="reveal card-terra row gap-sm" style="align-items:center;">
+      <span class="c-terra" style="font-size:1.1rem;flex-shrink:0;">📌</span>
+      <p class="c-olive" style="font-size:var(--small-size);">ใน Activity 2 คุณจะร่างทั้ง 7 ส่วนร่วมกัน ภายใน 45 นาที — ไม่ต้องสมบูรณ์ แค่มี v0</p>
+    </div>
+  </div>
+  <span class="slide-num">32 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 21 — POLICY PART 1: VISION STATEMENT (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Policy Part 1: Vision Statement">
+  <div class="slide-content" style="padding:var(--slide-padding);">
+    <div style="display:grid;grid-template-columns:clamp(80px,10vw,120px) 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:min(95vw,1050px);margin:0 auto;width:100%;height:100%;">
+      <div class="reveal col gap-sm" style="align-items:center;text-align:center;">
+        <div style="width:clamp(64px,9vw,100px);height:clamp(64px,9vw,100px);border-radius:50%;background:var(--terracotta);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <span style="font-family:var(--font-serif);font-size:var(--h2-size);font-weight:600;color:var(--ivory);">1</span>
+        </div>
+        <p class="label c-stone" style="margin-top:0.3rem;">ส่วนที่ 1 / 7</p>
+      </div>
+      <div class="col gap-md">
+        <div class="reveal col gap-xs">
+          <h2 class="c-dark">Vision Statement</h2>
+          <p class="c-olive">กำหนดจุดยืนของโรงเรียนต่อ AI — เป็น "เข็มทิศ" ที่ policy ทุกข้อต้องสอดคล้อง</p>
+        </div>
+        <div class="reveal card-terra col gap-xs">
+          <p class="label c-terra">คำถามหลัก</p>
+          <h3 class="c-dark">โรงเรียนนี้มอง AI ยังไง?</h3>
+        </div>
+        <div class="reveal card col gap-sm">
+          <p class="label" style="color:var(--stone-gray);">ตัวอย่างที่ดี</p>
+          <div class="quote-bar">
+            <p style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;font-style:italic;color:var(--deep-dark);">"โรงเรียนเรามองว่า AI เป็นเครื่องมือที่ช่วยพัฒนาการเรียนรู้ โดยครูและนักเรียนต้องใช้อย่างมีวิจารณญาณ"</p>
+          </div>
+          <p class="c-olive" style="font-size:var(--small-size);">💡 Vision ควรสะท้อนค่านิยมของโรงเรียน ไม่ใช่แค่ copy ใช้เวลา 10 นาทีเขียนร่วมกับทีม</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">33 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 22 — POLICY PART 2: ACCEPTABLE USE (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Policy Part 2: Acceptable Use">
+  <div class="slide-content" style="padding:var(--slide-padding);">
+    <div style="display:grid;grid-template-columns:clamp(80px,10vw,120px) 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:min(95vw,1050px);margin:0 auto;width:100%;height:100%;">
+      <div class="reveal col gap-sm" style="align-items:center;text-align:center;">
+        <div style="width:clamp(64px,9vw,100px);height:clamp(64px,9vw,100px);border-radius:50%;background:var(--terracotta);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <span style="font-family:var(--font-serif);font-size:var(--h2-size);font-weight:600;color:var(--ivory);">2</span>
+        </div>
+        <p class="label c-stone" style="margin-top:0.3rem;">ส่วนที่ 2 / 7</p>
+      </div>
+      <div class="col gap-md">
+        <div class="reveal col gap-xs">
+          <h2 class="c-dark">Acceptable Use</h2>
+          <p class="c-olive">ระบุชัดว่าใครใช้อะไรได้-ไม่ได้ — ป้องกันครูต่างมาตรฐาน</p>
+        </div>
+        <div class="reveal card-terra col gap-xs">
+          <p class="label c-terra">คำถามหลัก</p>
+          <h3 class="c-dark">ใครใช้อะไรได้ / ไม่ได้?</h3>
+        </div>
+        <div class="reveal col gap-sm">
+          <div class="card row gap-sm" style="align-items:center;">
+            <div class="num-circle nc-sand" style="font-family:var(--font-sans);font-size:var(--small-size);flex-shrink:0;white-space:nowrap;">ป.1–6</div>
+            <p class="c-olive" style="font-size:var(--small-size);">ใช้ได้ <strong class="c-dark">ภายใต้การดูแลครู</strong> เท่านั้น</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:center;">
+            <div class="num-circle nc-terra" style="font-family:var(--font-sans);font-size:var(--small-size);flex-shrink:0;white-space:nowrap;">ม.1–6</div>
+            <p class="c-olive" style="font-size:var(--small-size);">ใช้ได้ แต่ <strong class="c-dark">ต้องเปิดเผย</strong> เมื่อส่งงาน</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:center;">
+            <div class="num-circle nc-coral" style="font-family:var(--font-sans);font-size:var(--small-size);flex-shrink:0;">ครู</div>
+            <p class="c-olive" style="font-size:var(--small-size);">ใช้เพื่อ <strong class="c-dark">เตรียมการสอน</strong> ได้ — ต้องตรวจสอบ output ก่อนเสมอ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">34 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 23 — POLICY PART 3: ACADEMIC INTEGRITY (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Policy Part 3: Academic Integrity">
+  <div class="slide-content" style="padding:var(--slide-padding);">
+    <div style="display:grid;grid-template-columns:clamp(80px,10vw,120px) 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:min(95vw,1050px);margin:0 auto;width:100%;height:100%;">
+      <div class="reveal col gap-sm" style="align-items:center;text-align:center;">
+        <div style="width:clamp(64px,9vw,100px);height:clamp(64px,9vw,100px);border-radius:50%;background:var(--terracotta);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <span style="font-family:var(--font-serif);font-size:var(--h2-size);font-weight:600;color:var(--ivory);">3</span>
+        </div>
+        <p class="label c-stone" style="margin-top:0.3rem;">ส่วนที่ 3 / 7</p>
+      </div>
+      <div class="col gap-md">
+        <div class="reveal row gap-sm" style="align-items:center;flex-wrap:wrap;">
+          <h2 class="c-dark">Academic Integrity</h2>
+          <span class="tag tag-error">ยากที่สุด</span>
+        </div>
+        <div class="reveal card-terra col gap-xs">
+          <p class="label c-terra">คำถามหลัก</p>
+          <h3 class="c-dark">กฎเรื่องการลอก / อ้างอิง AI?</h3>
+        </div>
+        <div class="reveal col gap-sm">
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--terracotta);font-size:1.1rem;flex-shrink:0;">✓</span>
+            <p class="c-olive" style="font-size:var(--small-size);"><strong class="c-dark">เปิดเผยการใช้ AI</strong> — ระบุใน submission ทุกครั้งที่ใช้</p>
+          </div>
+          <div class="card-error row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--error);font-size:1.1rem;flex-shrink:0;">✗</span>
+            <p class="c-olive" style="font-size:var(--small-size);"><strong class="c-dark">ประเภทงานที่ห้ามใช้</strong> — สอบ, งานที่ประเมิน "กระบวนการคิด" โดยตรง</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--terracotta);font-size:1.1rem;flex-shrink:0;">📝</span>
+            <p class="c-olive" style="font-size:var(--small-size);"><strong class="c-dark">วิธี cite AI</strong> — เช่น "เนื้อหาส่วนนี้ปรับจาก ChatGPT, prompts: …"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">35 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 24 — POLICY PART 4: DATA PRIVACY (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Policy Part 4: Data Privacy">
+  <div class="slide-content" style="padding:var(--slide-padding);">
+    <div style="display:grid;grid-template-columns:clamp(80px,10vw,120px) 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:min(95vw,1050px);margin:0 auto;width:100%;height:100%;">
+      <div class="reveal col gap-sm" style="align-items:center;text-align:center;">
+        <div style="width:clamp(64px,9vw,100px);height:clamp(64px,9vw,100px);border-radius:50%;background:var(--terracotta);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <span style="font-family:var(--font-serif);font-size:var(--h2-size);font-weight:600;color:var(--ivory);">4</span>
+        </div>
+        <p class="label c-stone" style="margin-top:0.3rem;">ส่วนที่ 4 / 7</p>
+      </div>
+      <div class="col gap-md">
+        <div class="reveal col gap-xs">
+          <h2 class="c-dark">Data Privacy</h2>
+          <p class="c-olive">ข้อมูลส่วนตัวของเด็กในมือ AI — ต้องป้องกันตั้งแต่วันแรก</p>
+        </div>
+        <div class="reveal card-terra col gap-xs">
+          <p class="label c-terra">คำถามหลัก</p>
+          <h3 class="c-dark">ข้อมูลเด็กเข้า AI ได้ไหม?</h3>
+        </div>
+        <div class="reveal col gap-sm">
+          <div class="card-error row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--error);font-size:1.1rem;flex-shrink:0;">✗</span>
+            <div class="col gap-xs">
+              <p class="c-dark" style="font-size:var(--small-size);font-weight:600;">ห้ามใส่ข้อมูลเหล่านี้ลงใน AI</p>
+              <p class="c-olive" style="font-size:var(--small-size);">ชื่อ-นามสกุล · เลขประจำตัว · ข้อมูลสุขภาพ · ที่อยู่ · คะแนนรายบุคคล</p>
+            </div>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--terracotta);font-size:1.1rem;flex-shrink:0;">✓</span>
+            <p class="c-olive" style="font-size:var(--small-size);"><strong class="c-dark">ใช้ชื่อสมมติเท่านั้น</strong> เช่น "นักเรียน A" หรือ "กลุ่ม 1" เมื่อต้องการ feedback จาก AI</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">36 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 25 — POLICY PART 5: TEACHER GUIDELINES (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Policy Part 5: Teacher Guidelines">
+  <div class="slide-content" style="padding:var(--slide-padding);">
+    <div style="display:grid;grid-template-columns:clamp(80px,10vw,120px) 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:min(95vw,1050px);margin:0 auto;width:100%;height:100%;">
+      <div class="reveal col gap-sm" style="align-items:center;text-align:center;">
+        <div style="width:clamp(64px,9vw,100px);height:clamp(64px,9vw,100px);border-radius:50%;background:var(--terracotta);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <span style="font-family:var(--font-serif);font-size:var(--h2-size);font-weight:600;color:var(--ivory);">5</span>
+        </div>
+        <p class="label c-stone" style="margin-top:0.3rem;">ส่วนที่ 5 / 7</p>
+      </div>
+      <div class="col gap-md">
+        <div class="reveal col gap-xs">
+          <h2 class="c-dark">Teacher Guidelines</h2>
+          <p class="c-olive">ครูคือตัวแบบ — กำหนด standard ให้ชัดก่อนนักเรียนจะดูตาม</p>
+        </div>
+        <div class="reveal card-terra col gap-xs">
+          <p class="label c-terra">คำถามหลัก</p>
+          <h3 class="c-dark">ครูใช้ AI ทำงานยังไง?</h3>
+        </div>
+        <div class="reveal col gap-sm">
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--terracotta);font-size:1.1rem;flex-shrink:0;">✓</span>
+            <p class="c-olive" style="font-size:var(--small-size);">ใช้ AI <strong class="c-dark">เตรียมแผนการสอน · ออกข้อสอบ · ให้ feedback</strong> ได้</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--coral);font-size:1.1rem;flex-shrink:0;">⚠</span>
+            <p class="c-olive" style="font-size:var(--small-size);"><strong class="c-dark">ต้องตรวจสอบ output ก่อนใช้เสมอ</strong> — AI ผิดได้ โดยเฉพาะตัวเลขและอ้างอิง</p>
+          </div>
+          <div class="card-error row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--error);font-size:1.1rem;flex-shrink:0;">✗</span>
+            <p class="c-olive" style="font-size:var(--small-size);"><strong class="c-dark">ห้ามให้คะแนนผ่าน AI โดยตรง</strong> — การตัดสินใจด้านการเรียนต้องเป็นของครูเสมอ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">37 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 26 — POLICY PART 6: PARENT COMMUNICATION (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Policy Part 6: Parent Communication">
+  <div class="slide-content" style="padding:var(--slide-padding);">
+    <div style="display:grid;grid-template-columns:clamp(80px,10vw,120px) 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:min(95vw,1050px);margin:0 auto;width:100%;height:100%;">
+      <div class="reveal col gap-sm" style="align-items:center;text-align:center;">
+        <div style="width:clamp(64px,9vw,100px);height:clamp(64px,9vw,100px);border-radius:50%;background:var(--terracotta);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <span style="font-family:var(--font-serif);font-size:var(--h2-size);font-weight:600;color:var(--ivory);">6</span>
+        </div>
+        <p class="label c-stone" style="margin-top:0.3rem;">ส่วนที่ 6 / 7</p>
+      </div>
+      <div class="col gap-md">
+        <div class="reveal row gap-sm" style="align-items:center;flex-wrap:wrap;">
+          <h2 class="c-dark">Parent Communication</h2>
+          <span class="tag tag-light">มักถูกข้าม — บังคับเขียน!</span>
+        </div>
+        <div class="reveal card-terra col gap-xs">
+          <p class="label c-terra">คำถามหลัก</p>
+          <h3 class="c-dark">แจ้งผู้ปกครองยังไง?</h3>
+        </div>
+        <div class="reveal col gap-sm">
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--terracotta);font-size:1.1rem;flex-shrink:0;">📩</span>
+            <p class="c-olive" style="font-size:var(--small-size);">แจ้งผ่าน <strong class="c-dark">จดหมาย + ประชุมผู้ปกครอง</strong> อธิบาย guidance ที่โรงเรียนใช้</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--terracotta);font-size:1.1rem;flex-shrink:0;">💬</span>
+            <p class="c-olive" style="font-size:var(--small-size);">ผู้ปกครอง <strong class="c-dark">มีสิทธิ์สอบถาม</strong> — ระบุ contact person ที่รับเรื่อง AI</p>
+          </div>
+          <div class="card-terra row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--terracotta);font-size:1.1rem;flex-shrink:0;">⭐</span>
+            <p class="c-olive" style="font-size:var(--small-size);">Block 4 มี <strong class="c-dark">ตัวอย่างจดหมายแจ้งผู้ปกครอง</strong> พร้อมใช้</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">38 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 27 — POLICY PART 7: REVIEW PROCESS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Policy Part 7: Review Process">
+  <div class="slide-content" style="padding:var(--slide-padding);">
+    <div style="display:grid;grid-template-columns:clamp(80px,10vw,120px) 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:min(95vw,1050px);margin:0 auto;width:100%;height:100%;">
+      <div class="reveal col gap-sm" style="align-items:center;text-align:center;">
+        <div style="width:clamp(64px,9vw,100px);height:clamp(64px,9vw,100px);border-radius:50%;background:var(--terracotta);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <span style="font-family:var(--font-serif);font-size:var(--h2-size);font-weight:600;color:var(--ivory);">7</span>
+        </div>
+        <p class="label c-stone" style="margin-top:0.3rem;">ส่วนที่ 7 / 7</p>
+      </div>
+      <div class="col gap-md">
+        <div class="reveal col gap-xs">
+          <h2 class="c-dark">Review Process</h2>
+          <p class="c-olive">AI เปลี่ยนเร็วมาก — policy ที่ไม่ review คือ policy ที่ล้าสมัย</p>
+        </div>
+        <div class="reveal card-terra col gap-xs">
+          <p class="label c-terra">คำถามหลัก</p>
+          <h3 class="c-dark">Review policy เมื่อไหร่?</h3>
+        </div>
+        <div class="reveal col gap-sm">
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--terracotta);font-size:1.1rem;flex-shrink:0;">📅</span>
+            <p class="c-olive" style="font-size:var(--small-size);"><strong class="c-dark">Review ทุก 6 เดือน</strong> — AI เปลี่ยนเร็ว policy ต้องตามทัน</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--terracotta);font-size:1.1rem;flex-shrink:0;">👥</span>
+            <p class="c-olive" style="font-size:var(--small-size);"><strong class="c-dark">ครูแกนนำมีส่วนร่วมร่างทุกครั้ง</strong> — ไม่ใช่ผอ.คนเดียวตัดสิน</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;">
+            <span style="color:var(--terracotta);font-size:1.1rem;flex-shrink:0;">✏️</span>
+            <p class="c-olive" style="font-size:var(--small-size);">ครูสามารถ <strong class="c-dark">เสนอแก้ไขได้ตลอด</strong> ผ่าน Champion ที่รับผิดชอบ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">39 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 23 — ACTIVITY 2 INTRO (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Activity 2 intro">
+  <div class="slide-content center col gap-md" style="align-items:center;max-width:min(85vw,900px);margin:0 auto;">
+    <div class="reveal tag tag-terra">Activity 2</div>
+    <h1 class="reveal c-ivory" style="text-align:center;">Policy<br><span class="c-terra">Sprint</span></h1>
+    <p class="reveal c-silver" style="font-size:var(--body-size);text-align:center;max-width:min(65vw,580px);">ร่าง AI Policy 1 หน้าสำหรับโรงเรียนของคุณ — เขียนร่วมกัน ผอ. + ครูแกนนำ</p>
+    <div class="reveal row gap-md" style="flex-wrap:wrap;justify-content:center;">
+      <div class="card-dark col gap-xs" style="text-align:center;align-items:center;min-width:100px;">
+        <div class="big-stat" style="font-size:clamp(1.5rem,3vw,2.5rem);">45'</div>
+        <p class="c-silver" style="font-size:var(--small-size);">เวลา</p>
+      </div>
+      <div class="card-dark col gap-xs" style="text-align:center;align-items:center;min-width:100px;">
+        <div class="big-stat" style="font-size:clamp(1.5rem,3vw,2.5rem);">7</div>
+        <p class="c-silver" style="font-size:var(--small-size);">ส่วน</p>
+      </div>
+      <div class="card-dark col gap-xs" style="text-align:center;align-items:center;min-width:100px;">
+        <div class="big-stat" style="font-size:clamp(1.5rem,3vw,2.5rem);">1</div>
+        <p class="c-silver" style="font-size:var(--small-size);">หน้า</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num slide-num-light">40 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 24 — ACTIVITY 2 STEPS & TIPS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Activity 2 steps">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Activity 2 — ขั้นตอน + เคล็ดลับ</div>
+      <h2 class="c-dark">วิธีทำ Policy Sprint</h2>
+    </div>
+    <div class="reveal grid2" style="gap:clamp(0.8rem,1.5vw,1.5rem);">
+      <div class="col gap-sm">
+        <h4 class="c-dark">📋 ขั้นตอน</h4>
+        <div class="col gap-xs">
+          <div class="card row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);">
+            <div class="num-circle nc-terra" style="width:24px;height:24px;font-size:0.7rem;flex-shrink:0;">1</div>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);">เปิด template (ส่วนที่ 6.1) ทุกคนเห็นหน้าจอเดียวกัน</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);">
+            <div class="num-circle nc-terra" style="width:24px;height:24px;font-size:0.7rem;flex-shrink:0;">2</div>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);">ร่างทีละส่วน — 6 นาที/ส่วน (ตั้ง timer)</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);">
+            <div class="num-circle nc-terra" style="width:24px;height:24px;font-size:0.7rem;flex-shrink:0;">3</div>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);">อ่านออกเสียงและ discuss 3 นาทีสุดท้าย</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);">
+            <div class="num-circle nc-terra" style="width:24px;height:24px;font-size:0.7rem;flex-shrink:0;">4</div>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);">save/print และเอากลับไป refine 2 สัปดาห์</p>
+          </div>
+        </div>
+      </div>
+      <div class="col gap-sm">
+        <h4 class="c-dark">🎯 เคล็ดลับสำคัญ</h4>
+        <div class="col gap-xs">
+          <div class="card-terra row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);">
+            <span class="c-terra" style="flex-shrink:0;">✦</span>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);"><strong>ผอ.ห้ามเขียนคนเดียว</strong> — ครูแกนนำต้องมีส่วนร่วม เพื่อ buy-in</p>
+          </div>
+          <div class="card-terra row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);">
+            <span class="c-terra" style="flex-shrink:0;">✦</span>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);"><strong>ส่วน 3 (Academic Integrity)</strong> ใช้เวลามากที่สุด — ให้เวลาเพิ่ม</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);">
+            <span class="c-terra" style="flex-shrink:0;">✦</span>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);"><strong>ส่วน 6 (Parent Comms)</strong> มักถูกข้าม — บังคับเขียน แม้สั้นก็ได้</p>
+          </div>
+          <div class="card row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);">
+            <span class="c-terra" style="flex-shrink:0;">✦</span>
+            <p style="font-size:var(--small-size);color:var(--charcoal-warm);"><strong>Policy v0 ไม่ต้องสมบูรณ์</strong> — เก็บไป refine 2 สัปดาห์ที่โรงเรียน</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">41 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 25 — COMMON PITFALLS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Common pitfalls">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Block 2.3</div>
+      <h2 class="c-dark">Common Pitfalls 5 ข้อ</h2>
+      <p class="c-olive" style="font-size:var(--body-size);">Policy ที่ "ดูดี" ≠ Policy ที่ "ใช้งานได้" — ระวัง 5 จุดนี้</p>
+    </div>
+    <div class="reveal col gap-xs" style="width:100%;">
+      <div class="card-error row gap-sm" style="align-items:flex-start;">
+        <div class="num-circle" style="width:clamp(22px,2.5vw,32px);height:clamp(22px,2.5vw,32px);background:rgba(181,51,51,0.15);color:var(--error);flex-shrink:0;font-size:var(--small-size);">1</div>
+        <div><h4 style="color:var(--deep-dark);font-size:var(--body-size);">Copy-paste จากโรงเรียนอื่น</h4><p style="font-size:var(--small-size);color:var(--olive-gray);">Policy ที่ไม่ได้เขียนเอง = ไม่มีใครรู้สึกเป็นเจ้าของ = ไม่มีใคร implement จริง</p></div>
+      </div>
+      <div class="card-error row gap-sm" style="align-items:flex-start;">
+        <div class="num-circle" style="width:clamp(22px,2.5vw,32px);height:clamp(22px,2.5vw,32px);background:rgba(181,51,51,0.15);color:var(--error);flex-shrink:0;font-size:var(--small-size);">2</div>
+        <div><h4 style="color:var(--deep-dark);font-size:var(--body-size);">ห้ามเด็กใช้ AI ทั้งหมด</h4><p style="font-size:var(--small-size);color:var(--olive-gray);">ห้ามไม่ได้จริง และเด็กจะใช้แบบซ่อน — ทำให้สถานการณ์แย่กว่า ไม่มี guidance</p></div>
+      </div>
+      <div class="card-error row gap-sm" style="align-items:flex-start;">
+        <div class="num-circle" style="width:clamp(22px,2.5vw,32px);height:clamp(22px,2.5vw,32px);background:rgba(181,51,51,0.15);color:var(--error);flex-shrink:0;font-size:var(--small-size);">3</div>
+        <div><h4 style="color:var(--deep-dark);font-size:var(--body-size);">Policy ยาวเกินไป ไม่มีใครอ่าน</h4><p style="font-size:var(--small-size);color:var(--olive-gray);">Policy v0 ควรเป็น 1 หน้า สั้น ชัด ใช้ภาษาง่าย ครูและเด็กอ่านรู้เรื่อง</p></div>
+      </div>
+      <div class="card-error row gap-sm" style="align-items:flex-start;">
+        <div class="num-circle" style="width:clamp(22px,2.5vw,32px);height:clamp(22px,2.5vw,32px);background:rgba(181,51,51,0.15);color:var(--error);flex-shrink:0;font-size:var(--small-size);">4</div>
+        <div><h4 style="color:var(--deep-dark);font-size:var(--body-size);">ไม่มีกระบวนการ review</h4><p style="font-size:var(--small-size);color:var(--olive-gray);">AI เปลี่ยนทุก 6 เดือน Policy ที่ไม่ review = ล้าสมัยทันที ต้องมีวันที่ review ในปฏิทิน</p></div>
+      </div>
+      <div class="card-error row gap-sm" style="align-items:flex-start;">
+        <div class="num-circle" style="width:clamp(22px,2.5vw,32px);height:clamp(22px,2.5vw,32px);background:rgba(181,51,51,0.15);color:var(--error);flex-shrink:0;font-size:var(--small-size);">5</div>
+        <div><h4 style="color:var(--deep-dark);font-size:var(--body-size);">ผอ. ออก policy โดยไม่บอกครู</h4><p style="font-size:var(--small-size);color:var(--olive-gray);">Policy top-down ที่ไม่มี buy-in จากครู = ไม่มีใคร follow แม้จะดีแค่ไหนก็ตาม</p></div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">42 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 26 — PITFALLS: THE RIGHT WAY (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Policy done right">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Policy ที่ใช้งานได้จริง</div>
+      <h2 class="c-dark">วิธีที่ถูกต้อง vs ผิดพลาด</h2>
+    </div>
+    <div class="reveal grid2" style="gap:clamp(1rem,2vw,2rem);">
+      <div class="col gap-sm">
+        <div class="row gap-sm" style="align-items:center;margin-bottom:4px;"><span style="color:var(--error);font-size:1.2rem;">✗</span><h4 style="color:var(--error);">Policy ที่ล้มเหลว</h4></div>
+        <div class="col gap-xs">
+          <div class="card-error row gap-sm" style="align-items:flex-start;"><span style="color:var(--error);flex-shrink:0;">✗</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">ยาว 10+ หน้า ภาษาทางการ</p></div>
+          <div class="card-error row gap-sm" style="align-items:flex-start;"><span style="color:var(--error);flex-shrink:0;">✗</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">เขียนโดย ผอ.คนเดียว ไม่ปรึกษาครู</p></div>
+          <div class="card-error row gap-sm" style="align-items:flex-start;"><span style="color:var(--error);flex-shrink:0;">✗</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">ห้ามทุกอย่าง เพื่อ "ปลอดภัย"</p></div>
+          <div class="card-error row gap-sm" style="align-items:flex-start;"><span style="color:var(--error);flex-shrink:0;">✗</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">แจ้งผู้ปกครองด้วย memo เดียว</p></div>
+          <div class="card-error row gap-sm" style="align-items:flex-start;"><span style="color:var(--error);flex-shrink:0;">✗</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">ไม่มีวันที่ review ในปฏิทิน</p></div>
+        </div>
+      </div>
+      <div class="col gap-sm">
+        <div class="row gap-sm" style="align-items:center;margin-bottom:4px;"><span class="c-terra" style="font-size:1.2rem;">✓</span><h4 class="c-dark">Policy ที่ใช้งานได้</h4></div>
+        <div class="col gap-xs">
+          <div class="card-terra row gap-sm" style="align-items:flex-start;"><span class="c-terra" style="flex-shrink:0;">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">1 หน้า ภาษาที่ครูและเด็กเข้าใจ</p></div>
+          <div class="card-terra row gap-sm" style="align-items:flex-start;"><span class="c-terra" style="flex-shrink:0;">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">ร่างร่วมกับครูแกนนำ — มี co-ownership</p></div>
+          <div class="card-terra row gap-sm" style="align-items:flex-start;"><span class="c-terra" style="flex-shrink:0;">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">อนุญาตพร้อม guidance ไม่ใช่แค่ห้าม</p></div>
+          <div class="card-terra row gap-sm" style="align-items:flex-start;"><span class="c-terra" style="flex-shrink:0;">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">ส่งจดหมาย + ประชุม Q&amp;A ผู้ปกครอง</p></div>
+          <div class="card-terra row gap-sm" style="align-items:flex-start;"><span class="c-terra" style="flex-shrink:0;">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">มี review date ทุก 6 เดือนในปฏิทิน</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">43 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 27 — BLOCK 3 HEADER (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Block 3 header">
+  <div class="deco-dot-grid" style="inset:0;opacity:0.04;background-size:28px 28px;"></div>
+  <div class="slide-content center col gap-md" style="align-items:center;">
+    <div class="reveal tag tag-terra">Block 3 of 4</div>
+    <h1 class="reveal c-ivory" style="text-align:center;">AI Champions<br><span class="c-terra">Program</span></h1>
+    <div class="reveal time-pill">⏱ 60 นาที &nbsp;·&nbsp; สร้างทีมแกนนำ + แผน 6 เดือน scale ทั้งโรงเรียน</div>
+    <p class="reveal c-silver" style="font-size:var(--body-size);text-align:center;max-width:min(70vw,600px);">ทำไมต้องมี Champions · Selection Criteria · Activity 3: Map Your Champions · 6-Month Roadmap</p>
+  </div>
+  <span class="slide-num slide-num-light">44 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 28 — WHY CHAMPIONS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Why Champions">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Block 3.1</div>
+      <h2 class="c-dark">ทำไมต้องมี Champions?</h2>
+      <p class="c-olive" style="font-size:var(--body-size);">ผอ. คนเดียวเปลี่ยนโรงเรียนไม่ได้ — ต้องใช้พลังของ peer influence</p>
+    </div>
+    <div class="reveal col gap-sm" style="width:100%;">
+      <div class="card row gap-md" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;">
+        <div class="icon-box ib-terra">👥</div>
+        <div><h4 class="c-dark">ครูเชื่อ "ครูด้วยกัน" มากกว่า ผอ.</h4><p class="c-olive" style="font-size:var(--small-size);">คำแนะนำจากเพื่อนร่วมงานมีพลังกว่าคำสั่งจากผู้บริหาร — ใช้ peer influence ให้เป็นประโยชน์</p></div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;">
+        <div class="icon-box ib-terra">⬆️</div>
+        <div><h4 class="c-dark">เปลี่ยน "นโยบาย top-down" เป็น "วัฒนธรรม bottom-up"</h4><p class="c-olive" style="font-size:var(--small-size);">Champions ทำให้ AI กลายเป็นวัฒนธรรมที่เติบโตจากภายใน ไม่ใช่ถูกบังคับจากบนลงล่าง</p></div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;">
+        <div class="icon-box ib-terra">🔍</div>
+        <div><h4 class="c-dark">Champions รู้ปัญหาหน้างานที่ ผอ. ไม่เห็น</h4><p class="c-olive" style="font-size:var(--small-size);">ข้อมูลจากครูหน้าห้องจะทำให้ policy และ roadmap ของคุณ implement ได้จริงขึ้น</p></div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;">
+        <div class="icon-box ib-terra">📈</div>
+        <div><h4 class="c-dark">Champions รับงานอบรมแทน ผอ. ใน 6–12 เดือน</h4><p class="c-olive" style="font-size:var(--small-size);">เมื่อ Champion พร้อมแล้ว เขาจะเป็น AI trainer ให้ครูอื่นได้ ลด workload ของ ผอ.</p></div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">45 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 29 — CHAMPION IMPACT (dark)
+     ============================================================ -->
+<section class="slide slide-dark" aria-label="Champion impact numbers">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label" style="color:var(--terracotta);">พลังของ Champions</div>
+      <h2 class="c-ivory">ตัวเลขที่ ผอ. ต้องรู้</h2>
+    </div>
+    <div class="reveal grid3" style="width:100%;">
+      <div class="card-dark col gap-sm" style="align-items:center;text-align:center;border-top:3px solid var(--terracotta) !important;">
+        <div class="big-stat">1</div>
+        <p class="c-ivory" style="font-size:var(--h4-size);font-family:var(--font-serif);font-weight:500;">Champion</p>
+        <div class="divider-dark"></div>
+        <p class="c-silver" style="font-size:var(--small-size);">เปลี่ยนครูได้<br><strong style="color:var(--coral);">~10 คน</strong> ใน 6 เดือน</p>
+      </div>
+      <div class="card-dark col gap-sm" style="align-items:center;text-align:center;border-top:3px solid var(--coral) !important;">
+        <div class="big-stat">5</div>
+        <p class="c-ivory" style="font-size:var(--h4-size);font-family:var(--font-serif);font-weight:500;">Champions</p>
+        <div class="divider-dark"></div>
+        <p class="c-silver" style="font-size:var(--small-size);">เปลี่ยน<br><strong style="color:var(--coral);">ทั้งโรงเรียน</strong></p>
+      </div>
+      <div class="card-dark col gap-sm" style="align-items:center;text-align:center;border-top:3px solid var(--warm-sand) !important;">
+        <div class="big-stat">6</div>
+        <p class="c-ivory" style="font-size:var(--h4-size);font-family:var(--font-serif);font-weight:500;">เดือน</div>
+        <div class="divider-dark"></div>
+        <p class="c-silver" style="font-size:var(--small-size);">เวลาขั้นต่ำ<br><strong style="color:var(--warm-sand);">บางโรงเรียนอาจ 12 เดือน</strong></p>
+      </div>
+    </div>
+    <div class="reveal grid2" style="width:100%;gap:clamp(0.8rem,1.5vw,1.5rem);align-items:center;">
+      <div class="card-dark" style="border:1px solid rgba(201,100,66,0.3) !important;">
+        <div class="quote-bar" style="border-color:var(--terracotta);">
+          <p class="c-ivory" style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;font-style:italic;">"ครูเก่งสุด ≠ Champion ที่ดีที่สุด — ต้องเป็นครูที่เพื่อนครูเชื่อ"</p>
+        </div>
+      </div>
+      <div class="col gap-xs" style="align-items:center;">
+        <p class="label" style="color:var(--stone-gray);margin-bottom:4px;">ผลกระทบจาก Champions (ครูที่เปลี่ยนได้)</p>
+        <div style="width:100%;max-height:min(22vh,160px);position:relative;">
+          <canvas id="chart-impact"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num slide-num-light">46 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 30 — SELECTION CRITERIA (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Champion selection criteria">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Block 3.2</div>
+      <h2 class="c-dark">Champions Selection Criteria</h2>
+      <div class="tag tag-error" style="width:fit-content;">⚠️ ครูเก่ง IT ≠ Champion ที่ดี — ดู 4 มิตินี้</div>
+    </div>
+    <div class="reveal grid4" style="width:100%;">
+      <div class="card col gap-sm">
+        <div class="icon-box ib-terra" style="font-size:1.5rem;">🌟</div>
+        <h4 class="c-dark">Influence</h4>
+        <p class="c-olive" style="font-size:var(--small-size);">เพื่อนครูฟังและเชื่อถือ — ไม่ใช่แค่เป็นที่รู้จัก มิตินี้ <strong>สำคัญที่สุด</strong></p>
+      </div>
+      <div class="card col gap-sm">
+        <div class="icon-box ib-terra" style="font-size:1.5rem;">🤖</div>
+        <h4 class="c-dark">AI Curiosity</h4>
+        <p class="c-olive" style="font-size:var(--small-size);">อยากเรียนรู้ AI จริงๆ ไม่ใช่แค่ทำตามคำสั่ง — ความกระตือรือร้นติดเชื้อได้</p>
+      </div>
+      <div class="card col gap-sm">
+        <div class="icon-box ib-terra" style="font-size:1.5rem;">💬</div>
+        <h4 class="c-dark">Communication</h4>
+        <p class="c-olive" style="font-size:var(--small-size);">อธิบายเรื่องยากให้ครูอื่นเข้าใจได้ ใช้ภาษาที่ไม่เทคนิคเกินไป</p>
+      </div>
+      <div class="card col gap-sm">
+        <div class="icon-box ib-terra" style="font-size:1.5rem;">⏰</div>
+        <h4 class="c-dark">Availability</h4>
+        <p class="c-olive" style="font-size:var(--small-size);">มีเวลาทำงานนอก teaching hours ได้บ้าง ผอ.ต้องสนับสนุน workload</p>
+      </div>
+    </div>
+    <div class="reveal card-terra row gap-sm" style="align-items:flex-start;">
+      <span class="c-terra" style="font-size:1rem;flex-shrink:0;">💡</span>
+      <p class="c-olive" style="font-size:var(--small-size);">ให้ <strong>ครูด้วยกัน</strong> เป็นคนเสนอชื่อ Champion — ผอ. approve สุดท้าย ไม่ใช่เป็นคนเลือกคนเดียว เพื่อให้ได้คนที่เพื่อนครูยอมรับจริง</p>
+    </div>
+  </div>
+  <span class="slide-num">47 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 31 — ACTIVITY 3 INTRO (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Activity 3 intro">
+  <div class="slide-content center col gap-md" style="align-items:center;max-width:min(85vw,900px);margin:0 auto;">
+    <div class="reveal tag tag-terra">Activity 3</div>
+    <h1 class="reveal c-ivory" style="text-align:center;">Map Your<br><span class="c-terra">Champions</span></h1>
+    <p class="reveal c-silver" style="font-size:var(--body-size);text-align:center;max-width:min(65vw,580px);">เลือก Champions 5 คน + สร้าง 6-Month Roadmap สำหรับโรงเรียนของคุณ</p>
+    <div class="reveal row gap-md" style="flex-wrap:wrap;justify-content:center;">
+      <div class="card-dark col gap-xs" style="text-align:center;align-items:center;min-width:100px;"><div class="big-stat" style="font-size:clamp(1.5rem,3vw,2.5rem);">30'</div><p class="c-silver" style="font-size:var(--small-size);">เวลา</p></div>
+      <div class="card-dark col gap-xs" style="text-align:center;align-items:center;min-width:100px;"><div class="big-stat" style="font-size:clamp(1.5rem,3vw,2.5rem);">5</div><p class="c-silver" style="font-size:var(--small-size);">Champions</p></div>
+      <div class="card-dark col gap-xs" style="text-align:center;align-items:center;min-width:100px;"><div class="big-stat" style="font-size:clamp(1.5rem,3vw,2.5rem);">4</div><p class="c-silver" style="font-size:var(--small-size);">มิติ</p></div>
+    </div>
+  </div>
+  <span class="slide-num slide-num-light">48 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 32 — ACTIVITY 3 STEPS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Activity 3 steps">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Activity 3 — ขั้นตอน</div>
+      <h2 class="c-dark">วิธีทำ Champion Mapping</h2>
+    </div>
+    <div class="reveal col gap-sm">
+      <div class="step-row gap-sm">
+        <div class="num-circle nc-terra">1</div>
+        <div class="card" style="flex:1;"><h4 class="c-dark">เขียนชื่อครูทุกคน (5 นาที)</h4><p class="c-olive" style="font-size:var(--small-size);">ใช้รายชื่อครูที่เตรียมมา — เขียนชื่อลงกระดาษ A3 หรือ whiteboard</p></div>
+      </div>
+      <div class="step-row gap-sm">
+        <div class="num-circle nc-terra">2</div>
+        <div class="card" style="flex:1;"><h4 class="c-dark">ประเมิน 4 มิติ ทีละคน (10 นาที)</h4><p class="c-olive" style="font-size:var(--small-size);">Influence / AI Curiosity / Communication / Availability — ให้ H/M/L แต่ละมิติ</p></div>
+      </div>
+      <div class="step-row gap-sm">
+        <div class="num-circle nc-terra">3</div>
+        <div class="card" style="flex:1;"><h4 class="c-dark">เลือก Top 5 ร่วมกัน (10 นาที)</h4><p class="c-olive" style="font-size:var(--small-size);">ผอ. + ครูแกนนำที่มาร่วม workshop เลือกด้วยกัน — ครูแกนนำที่มาควรอยู่ใน top 5 นี้</p></div>
+      </div>
+      <div class="step-row gap-sm">
+        <div class="num-circle nc-terra">4</div>
+        <div class="card" style="flex:1;"><h4 class="c-dark">วาง 6-Month Roadmap (5 นาที)</h4><p class="c-olive" style="font-size:var(--small-size);">ระบุ milestones ต่อเดือน และงบที่ ผอ. จัดให้ Champions (อบรม / เวลา / อุปกรณ์)</p></div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">49 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 33 — ACTIVITY 3 TIPS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Activity 3 tips">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Activity 3 — เคล็ดลับ</div>
+      <h2 class="c-dark">Tips สำหรับ Champion Mapping</h2>
+    </div>
+    <div class="reveal col gap-sm" style="width:100%;">
+      <div class="card row gap-md" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;">
+        <div class="icon-box ib-terra">✓</div>
+        <div><h4 class="c-dark">ครูแกนนำที่มา workshop ควรอยู่ใน top 5</h4><p class="c-olive" style="font-size:var(--small-size);">ถ้าไม่อยู่ = ผอ. ส่งคนผิดมา — พิจารณา re-assess ก่อนกลับโรงเรียน</p></div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;">
+        <div class="icon-box ib-terra">⭐</div>
+        <div><h4 class="c-dark">มิติ "Influence" สำคัญกว่า "ทักษะ AI"</h4><p class="c-olive" style="font-size:var(--small-size);">ครูที่เพื่อนเชื่อแต่ AI ไม่เก่ง ฝึกได้ / ครูที่ AI เก่งแต่ไม่มี influence = Champion ที่ไม่มีประสิทธิภาพ</p></div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;">
+        <div class="icon-box ib-terra">📅</div>
+        <div><h4 class="c-dark">6 เดือน = ขั้นต่ำ บางโรงเรียนอาจ 12 เดือน</h4><p class="c-olive" style="font-size:var(--small-size);">อย่าเร่ง — การเปลี่ยนวัฒนธรรมต้องใช้เวลา ผลลัพธ์ที่ยั่งยืนดีกว่าเปลี่ยนเร็วแล้วกลับหลัง</p></div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;">
+        <div class="icon-box ib-terra">💰</div>
+        <div><h4 class="c-dark">ผอ. ต้องระบุงบที่จัดให้ Champions</h4><p class="c-olive" style="font-size:var(--small-size);">อบรม + เวลา + อุปกรณ์ — Champions ที่ไม่มีทรัพยากรจะ burn out และลาออก</p></div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">50 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 34 — 6-MONTH ROADMAP (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="6-month roadmap">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">📅 6-Month Champions Roadmap</div>
+      <h2 class="c-dark">โครงสร้าง Roadmap ที่ใช้ได้จริง</h2>
+      <p class="c-olive" style="font-size:var(--small-size);">ปรับให้เหมาะกับโรงเรียนตัวเอง — นี่คือ reference framework</p>
+    </div>
+    <div class="reveal" style="width:100%;overflow:hidden;">
+      <table class="roadmap-table">
+        <thead><tr><th>เดือน</th><th>เป้าหมาย</th><th>กิจกรรมหลัก</th><th>ผลลัพธ์ที่คาดหวัง</th></tr></thead>
+        <tbody>
+          <tr><td>ม.1</td><td>Kickoff</td><td>ประชุม Champions ครั้งแรก / แจ้ง policy v0 ให้ครูทุกคน / Champions ลองใช้ AI ส่วนตัว 1 สัปดาห์</td><td>ครูทุกคนรู้ว่ามี policy และมี Champions</td></tr>
+          <tr><td>ม.2</td><td>Skill Build</td><td>Champions เข้าอบรม AI เชิงลึก 2 วัน / ทดลองใช้ใน 1 วิชาที่ตัวเองสอน / เก็บ feedback จากห้องเรียน</td><td>Champions ใช้ AI ได้ระดับ proficient</td></tr>
+          <tr><td>ม.3</td><td>Peer Training</td><td>Champions จัด mini-workshop 2 ชม. ให้ครูกลุ่มละ 10 คน / share case studies จากห้องเรียนจริง</td><td>ครู 30%+ ทดลองใช้ AI อย่างน้อย 1 ครั้ง</td></tr>
+          <tr><td>ม.4</td><td>Expand</td><td>ขยายไปครูกลุ่ม 2 / Champions ร่วม review policy v0 กับ ผอ. / รับ feedback ปัญหาจากหน้างาน</td><td>Policy v1 ออก / ครู 50%+ ใช้อย่างสม่ำเสมอ</td></tr>
+          <tr><td>ม.5</td><td>Embed</td><td>AI เข้าสู่กระบวนการปกติ (การประเมิน/แผนการสอน) / Champions เริ่มฝึกครูใหม่ได้เอง</td><td>AI เป็น "วัฒนธรรม" ไม่ใช่ "โปรเจกต์"</td></tr>
+          <tr><td>ม.6</td><td>Review</td><td>ประเมิน AI Readiness Score ใหม่ / เปรียบกับ baseline / Champions นำเสนอ lesson learned / วาง roadmap ม.7–12</td><td>คะแนน Readiness เพิ่มขึ้น + แผน 6 เดือนต่อ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <span class="slide-num">51 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 35 — BLOCK 4 HEADER (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Block 4 header">
+  <div class="deco-ring" style="width:min(55vw,600px);height:min(55vw,600px);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="slide-content center col gap-md" style="align-items:center;">
+    <div class="reveal tag tag-terra">Block 4 of 4</div>
+    <h1 class="reveal c-ivory" style="text-align:center;">Roadmap +<br><span class="c-terra">Commitment</span></h1>
+    <div class="reveal time-pill">⏱ 15 นาที &nbsp;·&nbsp; ปิดด้วยความรับผิดชอบสาธารณะ</div>
+    <p class="reveal c-silver" style="font-size:var(--body-size);text-align:center;max-width:min(65vw,560px);">Activity 4: Commitment Card · สิ่งที่คุณจะทำใน 30 วันแรก</p>
+  </div>
+  <span class="slide-num slide-num-light">52 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 36 — ACTIVITY 4 COMMITMENT (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Activity 4 Commitment Card">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Activity 4</div>
+      <h2 class="c-dark">Commitment Card</h2>
+    </div>
+    <div class="reveal grid2" style="gap:clamp(1rem,2vw,2rem);align-items:start;">
+      <div class="col gap-sm">
+        <div class="card-terra col gap-sm">
+          <h4 class="c-dark">📌 ทำไม Commitment Card ได้ผล?</h4>
+          <div class="quote-bar" style="border-color:var(--terracotta);">
+            <p class="c-olive" style="font-size:var(--small-size);font-style:italic;">การเขียน commitment ที่จะถูกอ่านอีกครั้งใน 30 วัน เพิ่มอัตราการลงมือทำ <strong class="c-terra">42%</strong></p>
+            <p class="c-stone" style="font-size:calc(var(--small-size)*0.85);">— Matthews, 2015</p>
+          </div>
+        </div>
+        <div class="card col gap-xs">
+          <h4 class="c-dark">Commitment ที่ดีต้องมี</h4>
+          <div class="step-row gap-sm"><span class="c-terra">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">เฉพาะเจาะจง — ไม่ใช่ "จะใช้ AI" แต่ "จะร่าง policy ส่วน 1–3 ภายใน 2 สัปดาห์"</p></div>
+          <div class="step-row gap-sm"><span class="c-terra">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">วัดได้ — มีตัวเลขหรือผลลัพธ์ที่ชัด</p></div>
+          <div class="step-row gap-sm"><span class="c-terra">✓</span><p style="font-size:var(--small-size);color:var(--charcoal-warm);">มีกำหนดเวลา — ระบุวันที่ให้แน่ชัด</p></div>
+        </div>
+      </div>
+      <div class="col gap-sm">
+        <h4 class="c-dark">📋 ขั้นตอน</h4>
+        <div class="col gap-xs">
+          <div class="card row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);"><div class="num-circle nc-terra" style="width:24px;height:24px;font-size:0.7rem;flex-shrink:0;">1</div><p style="font-size:var(--small-size);color:var(--charcoal-warm);">แต่ละคนเขียน 3 สิ่งที่จะทำใน 30 วันแรก (5 นาที)</p></div>
+          <div class="card row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);"><div class="num-circle nc-terra" style="width:24px;height:24px;font-size:0.7rem;flex-shrink:0;">2</div><p style="font-size:var(--small-size);color:var(--charcoal-warm);">แชร์กับคู่ (ไม่บังคับ) — accountability partner</p></div>
+          <div class="card row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);"><div class="num-circle nc-terra" style="width:24px;height:24px;font-size:0.7rem;flex-shrink:0;">3</div><p style="font-size:var(--small-size);color:var(--charcoal-warm);">ถ่ายรูป card ส่งให้วิทยากร — เก็บไว้ส่งคืนใน 30 วัน</p></div>
+          <div class="card row gap-sm" style="align-items:flex-start;padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);"><div class="num-circle nc-terra" style="width:24px;height:24px;font-size:0.7rem;flex-shrink:0;">4</div><p style="font-size:var(--small-size);color:var(--charcoal-warm);">วิทยากรส่ง card คืนและ check-in ใน 30 วัน</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">53 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 37 — COMMITMENT TIPS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Commitment tips">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Activity 4 — เคล็ดลับ</div>
+      <h2 class="c-dark">Tips สำหรับวิทยากร</h2>
+    </div>
+    <div class="reveal col gap-sm" style="width:100%;">
+      <div class="card row gap-md" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;"><div class="icon-box ib-terra">📨</div><div><h4 class="c-dark">วิทยากรต้องส่งจริงใน 30 วัน</h4><p class="c-olive" style="font-size:var(--small-size);">ไม่ส่ง = workshop เสีย credibility ทั้งหมด — ตั้ง reminder ในปฏิทินของตัวเองเลยวันนี้</p></div></div>
+      <div class="card row gap-md" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;"><div class="icon-box ib-terra">🤐</div><div><h4 class="c-dark">ห้ามบังคับแชร์กับคู่</h4><p class="c-olive" style="font-size:var(--small-size);">บางคนไม่สบายใจ commitment เชิง personal — ให้เป็นทางเลือก ไม่ใช่บังคับ</p></div></div>
+      <div class="card row gap-md" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;"><div class="icon-box ib-terra">📊</div><div><h4 class="c-dark">เก็บ feedback หลัง 30 วัน</h4><p class="c-olive" style="font-size:var(--small-size);">ถามว่า "ทำได้กี่ % ของที่เขียนไว้?" และ "อะไรเป็นอุปสรรค?" → ใช้ปรับ workshop ครั้งหน้า</p></div></div>
+    </div>
+  </div>
+  <span class="slide-num">54 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 38 — COMMITMENT CARD TEMPLATE (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Commitment card template">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">📋 Commitment Card Template</div>
+      <h2 class="c-dark">ตัด &amp; พิมพ์แจกในวัน Workshop</h2>
+    </div>
+    <div class="reveal" style="background:var(--ivory);border:2px dashed var(--border-warm);border-radius:16px;padding:clamp(1rem,2vw,2rem);width:100%;">
+      <div class="col gap-md">
+        <div class="row gap-md" style="align-items:center;justify-content:space-between;">
+          <h3 class="c-dark">AI Commitment Card</h3>
+          <div class="tag tag-terra">AI-Ready School Leaders</div>
+        </div>
+        <div class="divider"></div>
+        <div class="col gap-sm">
+          <p style="font-size:var(--small-size);color:var(--charcoal-warm);font-weight:600;">ชื่อ-โรงเรียน: <span class="blank">________________________</span></p>
+          <p style="font-size:var(--small-size);color:var(--charcoal-warm);font-weight:600;">วันที่: <span class="blank">_________</span> &nbsp; ส่ง follow-up ภายใน 30 วัน: <span class="blank">_________</span></p>
+        </div>
+        <div class="col gap-xs">
+          <p style="font-size:var(--small-size);color:var(--charcoal-warm);font-weight:600;">ภายใน 30 วัน ฉันจะ...</p>
+          <div class="step-row gap-sm"><div class="num-circle nc-terra" style="width:22px;height:22px;font-size:0.65rem;flex-shrink:0;">1</div><p style="font-size:var(--small-size);color:var(--stone-gray);">_____________________________________________</p></div>
+          <div class="step-row gap-sm"><div class="num-circle nc-terra" style="width:22px;height:22px;font-size:0.65rem;flex-shrink:0;">2</div><p style="font-size:var(--small-size);color:var(--stone-gray);">_____________________________________________</p></div>
+          <div class="step-row gap-sm"><div class="num-circle nc-terra" style="width:22px;height:22px;font-size:0.65rem;flex-shrink:0;">3</div><p style="font-size:var(--small-size);color:var(--stone-gray);">_____________________________________________</p></div>
+        </div>
+        <div class="row gap-md" style="align-items:center;justify-content:space-between;">
+          <p style="font-size:var(--small-size);color:var(--charcoal-warm);">ลายเซ็น: <span class="blank">________________</span></p>
+          <p style="font-size:calc(var(--small-size)*0.85);color:var(--stone-gray);">✂ ตัดแล้วถ่ายรูปส่งวิทยากร</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">55 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 39 — TEMPLATES HEADER (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Templates section header">
+  <div class="slide-content center col gap-md" style="align-items:center;max-width:min(85vw,900px);margin:0 auto;">
+    <div class="reveal tag tag-terra">ส่วนที่ 6</div>
+    <h1 class="reveal c-ivory" style="text-align:center;">Templates<br><span class="c-terra">พร้อมใช้</span></h1>
+    <p class="reveal c-silver" style="font-size:var(--body-size);text-align:center;max-width:min(65vw,560px);">เอกสารทุกอย่างที่โรงเรียนต้องการ — ใส่ข้อมูลและนำไปใช้ได้เลย</p>
+    <div class="reveal row gap-md" style="flex-wrap:wrap;justify-content:center;">
+      <div class="card-dark col gap-xs" style="text-align:center;align-items:center;min-width:120px;"><div style="font-size:1.5rem;">📜</div><p class="c-silver" style="font-size:var(--small-size);">AI Policy<br>Template</p></div>
+      <div class="card-dark col gap-xs" style="text-align:center;align-items:center;min-width:120px;"><div style="font-size:1.5rem;">💌</div><p class="c-silver" style="font-size:var(--small-size);">Letter to<br>Parents</p></div>
+      <div class="card-dark col gap-xs" style="text-align:center;align-items:center;min-width:120px;"><div style="font-size:1.5rem;">❓</div><p class="c-silver" style="font-size:var(--small-size);">FAQ for<br>Teachers</p></div>
+    </div>
+  </div>
+  <span class="slide-num slide-num-light">56 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 40 — AI POLICY TEMPLATE (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="AI Policy Template">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Template 6.1</div>
+      <h2 class="c-dark">AI Policy Template — กรอกได้</h2>
+      <p class="c-olive" style="font-size:var(--small-size);">แทนที่ <span class="blank">[...]</span> ด้วยข้อมูลโรงเรียนตัวเอง</p>
+    </div>
+    <div class="reveal letter-box col gap-sm" style="width:100%;">
+      <div class="row gap-sm" style="align-items:center;justify-content:space-between;flex-wrap:wrap;">
+        <h4 class="c-dark">นโยบายการใช้ปัญญาประดิษฐ์ (AI) ของโรงเรียน <span class="blank">[ชื่อโรงเรียน]</span></h4>
+        <div class="tag tag-terra">v0 — ปรับปรุงทุก 6 เดือน</div>
+      </div>
+      <div class="divider"></div>
+      <div class="col gap-xs">
+        <p class="letter-line"><strong style="color:var(--terracotta);">1. Vision:</strong> โรงเรียน<span class="blank">[ชื่อ]</span> มองว่า AI เป็น<span class="blank">[เครื่องมือ/ผู้ช่วย/...]</span> ที่<span class="blank">[ช่วยพัฒนา/...]</span> โดยผู้ใช้ต้องมีวิจารณญาณ</p>
+        <p class="letter-line"><strong style="color:var(--terracotta);">2. Acceptable Use:</strong> นักเรียน<span class="blank">[ระดับชั้น]</span> ใช้ AI ได้<span class="blank">[ภายใต้การดูแล/โดยอิสระ]</span> สำหรับ<span class="blank">[งานประเภท...]</span></p>
+        <p class="letter-line"><strong style="color:var(--terracotta);">3. Academic Integrity:</strong> นักเรียนต้องเปิดเผยการใช้ AI เมื่อ<span class="blank">[...]</span> งานที่ห้ามใช้ AI:<span class="blank">[...]</span></p>
+        <p class="letter-line"><strong style="color:var(--terracotta);">4. Data Privacy:</strong> ห้ามใส่<span class="blank">[ชื่อจริง/เลข ID/ข้อมูลสุขภาพ]</span> ลงใน AI โดยเด็ดขาด ใช้ชื่อสมมติเท่านั้น</p>
+        <p class="letter-line"><strong style="color:var(--terracotta);">5. Teacher Guidelines:</strong> ครูสามารถใช้ AI เพื่อ<span class="blank">[เตรียมสอน/ออกข้อสอบ/...]</span> ต้องตรวจสอบ output ก่อนใช้เสมอ</p>
+        <p class="letter-line"><strong style="color:var(--terracotta);">6. Parent Communication:</strong> โรงเรียนจะแจ้งผู้ปกครองผ่าน<span class="blank">[จดหมาย/ประชุม]</span> ทุก<span class="blank">[ภาคเรียน]</span></p>
+        <p style="font-size:var(--small-size);color:var(--charcoal-warm);"><strong style="color:var(--terracotta);">7. Review:</strong> Policy นี้จะ review ทุก 6 เดือน ครั้งถัดไป: <span class="blank">[วันที่]</span> โดยคณะ: ผอ. + ครูแกนนำ AI</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">57 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 41 — LETTER TO PARENTS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Letter to parents template">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1000px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Template 6.2</div>
+      <h2 class="c-dark">Letter to Parents — จดหมายแจ้งผู้ปกครอง</h2>
+    </div>
+    <div class="reveal letter-box col gap-sm" style="width:100%;">
+      <p class="letter-line" style="font-size:var(--small-size);">วันที่: <span class="blank">__________</span></p>
+      <p style="font-size:var(--small-size);color:var(--charcoal-warm);font-weight:600;">เรียน ผู้ปกครองนักเรียน โรงเรียน<span class="blank">__________</span></p>
+      <div class="divider"></div>
+      <p style="font-size:var(--small-size);color:var(--charcoal-warm);line-height:1.7;">โรงเรียน<span class="blank">[ชื่อ]</span> ได้จัดทำ <strong>นโยบายการใช้ปัญญาประดิษฐ์ (AI)</strong> เพื่อให้นักเรียนได้เรียนรู้การใช้เทคโนโลยี AI <strong>อย่างมีวิจารณญาณและปลอดภัย</strong> ภายใต้การดูแลของครู</p>
+      <div class="grid2" style="gap:clamp(0.5rem,1vw,1rem);">
+        <div class="card-terra col gap-xs" style="padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);">
+          <p style="font-size:calc(var(--small-size)*0.95);color:var(--charcoal-warm);font-weight:600;">สิ่งที่โรงเรียนทำ</p>
+          <div class="step-row gap-sm"><span class="c-terra">✓</span><p style="font-size:calc(var(--small-size)*0.9);color:var(--olive-gray);">กำหนด AI Policy ชัดเจน</p></div>
+          <div class="step-row gap-sm"><span class="c-terra">✓</span><p style="font-size:calc(var(--small-size)*0.9);color:var(--olive-gray);">มีครูแกนนำ AI ดูแล</p></div>
+          <div class="step-row gap-sm"><span class="c-terra">✓</span><p style="font-size:calc(var(--small-size)*0.9);color:var(--olive-gray);">ปกป้องข้อมูลส่วนตัวเด็ก</p></div>
+        </div>
+        <div class="card col gap-xs" style="padding:clamp(0.5rem,0.8vw,0.8rem) clamp(0.7rem,1vw,1rem);">
+          <p style="font-size:calc(var(--small-size)*0.95);color:var(--charcoal-warm);font-weight:600;">ผู้ปกครองสามารถ</p>
+          <div class="step-row gap-sm"><span class="c-terra">→</span><p style="font-size:calc(var(--small-size)*0.9);color:var(--olive-gray);">ดู AI Policy ฉบับเต็มได้ที่โรงเรียน</p></div>
+          <div class="step-row gap-sm"><span class="c-terra">→</span><p style="font-size:calc(var(--small-size)*0.9);color:var(--olive-gray);">สอบถามเพิ่มเติมได้ที่<span class="blank">[ติดต่อ]</span></p></div>
+          <div class="step-row gap-sm"><span class="c-terra">→</span><p style="font-size:calc(var(--small-size)*0.9);color:var(--olive-gray);">เข้าร่วมประชุม Q&amp;A ใน<span class="blank">[วันที่]</span></p></div>
+        </div>
+      </div>
+      <p style="font-size:var(--small-size);color:var(--charcoal-warm);">ขอแสดงความนับถือ &nbsp;&nbsp; <span class="blank">_____________________</span> &nbsp; (ผู้อำนวยการ)</p>
+    </div>
+  </div>
+  <span class="slide-num">58 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 42 — FAQ FOR TEACHERS 1 (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="FAQ for teachers part 1">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Template 6.3 — FAQ (1/2)</div>
+      <h2 class="c-dark">คำถามที่ครูจะถาม ผอ.</h2>
+      <p class="c-olive" style="font-size:var(--small-size);">เตรียมคำตอบไว้ล่วงหน้า — ผอ. ที่ตอบได้คือผู้นำที่น่าเชื่อถือ</p>
+    </div>
+    <div class="reveal col gap-sm" style="width:100%;">
+      <div class="card col gap-xs">
+        <p class="faq-q">❓ ถ้าเด็กใช้ AI ทำการบ้าน ฉันจับยังไง?</p>
+        <p class="faq-a">💡 ไม่ใช่ "จับ" — ใช้กฎ Transparency ให้เด็กเปิดเผย / ออกแบบงานที่ AI ลอกยาก (อ้างถึงห้องเรียน, ต้อง reflect ตัวเอง) / ถามปากเปล่าหลังส่งงาน</p>
+      </div>
+      <div class="card col gap-xs">
+        <p class="faq-q">❓ ถ้าผู้ปกครองโทรมาบ่นว่าเด็กใช้ AI ฉันตอบว่ายังไง?</p>
+        <p class="faq-a">💡 อ้าง AI Policy ของโรงเรียน → อธิบายว่าเด็กใช้ภายใต้ guidance / ส่ง Letter to Parents ให้อ่าน / นัดคุย ผอ. ถ้ายังไม่เข้าใจ</p>
+      </div>
+      <div class="card col gap-xs">
+        <p class="faq-q">❓ ฉันต้องเรียน AI เพิ่มเองไหม?</p>
+        <p class="faq-a">💡 โรงเรียนจะจัดอบรม + Champions จะช่วย / เริ่มจาก use case 1–2 อันที่ตรงกับวิชาของคุณ / ไม่ต้องเก่ง AI ทุกอย่างทันที</p>
+      </div>
+      <div class="card col gap-xs">
+        <p class="faq-q">❓ งบสำหรับเครื่องมือ AI มีไหม?</p>
+        <p class="faq-a">💡 AI ฟรีใช้ได้ส่วนใหญ่ (Gemini, NotebookLM, Claude free tier) / ถ้าต้อง pro version โรงเรียนจัดงบให้ครูแกนนำก่อน</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">59 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 43 — FAQ FOR TEACHERS 2 (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="FAQ for teachers part 2">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">Template 6.3 — FAQ (2/2)</div>
+      <h2 class="c-dark">คำถามที่ครูจะถาม ผอ.</h2>
+    </div>
+    <div class="reveal col gap-sm" style="width:100%;">
+      <div class="card col gap-xs">
+        <p class="faq-q">❓ ถ้าฉันให้คะแนนผิดเพราะเชื่อ AI จะรับผิดชอบยังไง?</p>
+        <p class="faq-a">💡 AI เป็นแค่ผู้ช่วย — ครูเป็นคนตัดสินใจสุดท้าย / ตรวจเฉลย AI ก่อนใช้ / โรงเรียนรับผิดชอบร่วมกัน ไม่ใช่ครูคนเดียว</p>
+      </div>
+      <div class="card col gap-xs">
+        <p class="faq-q">❓ ถ้าครูไม่อยากใช้ AI จะถูกบังคับไหม?</p>
+        <p class="faq-a">💡 ไม่บังคับ — แต่ต้องเรียน AI Literacy พื้นฐาน เพื่อสอนเด็กให้ใช้อย่างถูกต้อง (เพราะเด็กใช้อยู่แล้ว)</p>
+      </div>
+      <div class="card col gap-xs">
+        <p class="faq-q">❓ AI Policy นี้จะเปลี่ยนอีกไหม?</p>
+        <p class="faq-a">💡 เปลี่ยนแน่ — review ทุก 6 เดือน / ครูแกนนำมีส่วนร่วมร่างทุกครั้ง / ครูเสนอแก้ไขได้ตลอด</p>
+      </div>
+      <div class="card-terra col gap-xs">
+        <p class="faq-q" style="color:var(--deep-dark);">💡 เคล็ดลับ: พิมพ์ FAQ นี้แจกครูก่อนประกาศ policy</p>
+        <p class="faq-a">ครูที่รู้สึกว่าคำถามของตัวเองถูกตอบล่วงหน้า จะ adopt policy ได้ง่ายกว่า 2 เท่า</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">60 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 44 — RESOURCES HEADER (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Resources section header">
+  <div class="deco-ring" style="width:min(55vw,620px);height:min(55vw,620px);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="slide-content center col gap-md" style="align-items:center;">
+    <div class="reveal tag tag-terra">ส่วนที่ 7</div>
+    <h1 class="reveal c-ivory" style="text-align:center;">Resources Pack<br><span class="c-terra">ไทย + ต่างประเทศ</span></h1>
+    <p class="reveal c-silver" style="font-size:var(--body-size);text-align:center;max-width:min(70vw,600px);">เริ่มจากที่คุ้นเคย แล้วขยายไปสากล — ทุก resource คัดมาสำหรับผู้บริหารโรงเรียนโดยเฉพาะ</p>
+    <div class="reveal row gap-sm" style="flex-wrap:wrap;justify-content:center;">
+      <div class="tag tag-dark">📘 หนังสือ</div>
+      <div class="tag tag-dark">🌐 เว็บไซต์</div>
+      <div class="tag tag-dark">🎓 หลักสูตร</div>
+      <div class="tag tag-dark">🏫 โรงเรียนตัวอย่าง</div>
+      <div class="tag tag-dark">📋 Policy ตัวอย่าง</div>
+    </div>
+  </div>
+  <span class="slide-num slide-num-light">61 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 45 — THAI BOOKS & WEBSITES (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Thai resources books and websites">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">🇹🇭 ทรัพยากรไทย</div>
+      <h2 class="c-dark">หนังสือ + เว็บไซต์</h2>
+    </div>
+    <div class="reveal grid2" style="gap:clamp(1rem,2vw,2rem);">
+      <div class="col gap-sm">
+        <h4 class="c-dark">📘 หนังสือ</h4>
+        <div class="col gap-xs">
+          <div class="res-card"><span class="res-flag">📗</span><div><p class="res-title">AI for Education</p><p class="res-sub">กระทรวงศึกษาธิการ — e-book ฟรี ดาวน์โหลดได้ที่ moe.go.th</p></div></div>
+          <div class="res-card"><span class="res-flag">📘</span><div><p class="res-title">ครูยุค AI: คู่มือสอนเด็กใช้ AI อย่างมีวิจารณญาณ</p><p class="res-sub">สสวท. — เหมาะสำหรับครูทุกวิชา</p></div></div>
+          <div class="res-card"><span class="res-flag">📙</span><div><p class="res-title">การศึกษา 5.0</p><p class="res-sub">สำนักงานเลขาธิการสภาการศึกษา — วิสัยทัศน์การศึกษาไทยยุค AI</p></div></div>
+        </div>
+      </div>
+      <div class="col gap-sm">
+        <h4 class="c-dark">🌐 เว็บไซต์/พอร์ทัล</h4>
+        <div class="col gap-xs">
+          <div class="res-card"><span class="res-flag">🔬</span><div><p class="res-title">sci-educa.go.th</p><p class="res-sub">สสวท. — แหล่งรวมเครื่องมือ AI สำหรับครูไทย คัดแล้วใช้ได้จริง</p></div></div>
+          <div class="res-card"><span class="res-flag">🏛️</span><div><p class="res-title">ai-thailand.in.th</p><p class="res-sub">แหล่งข้อมูลนโยบาย AI แห่งชาติ — เหมาะสำหรับ ผอ. ที่ต้องอ้างอิงเชิง policy</p></div></div>
+          <div class="res-card"><span class="res-flag">✍️</span><div><p class="res-title">krukid.com</p><p class="res-sub">บทความ AI ในห้องเรียนของครูไทย — เรื่องจริงจากครูจริง</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">62 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 46 — THAI COURSES & SCHOOLS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Thai courses and example schools">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">🇹🇭 ทรัพยากรไทย</div>
+      <h2 class="c-dark">หลักสูตร + โรงเรียนตัวอย่าง</h2>
+    </div>
+    <div class="reveal grid2" style="gap:clamp(1rem,2vw,2rem);">
+      <div class="col gap-sm">
+        <h4 class="c-dark">🎓 หลักสูตร</h4>
+        <div class="col gap-xs">
+          <div class="res-card"><span class="res-flag">🏫</span><div><p class="res-title">OBEC AI Academy</p><p class="res-sub">หลักสูตร ก.ค.ศ.รับรอง สำหรับครู 40 ชม. — นับชั่วโมงพัฒนาวิชาชีพได้</p></div></div>
+          <div class="res-card"><span class="res-flag">🏛️</span><div><p class="res-title">Chula MOOC: AI for Teachers</p><p class="res-sub">จุฬาฯ — ออนไลน์ฟรี เรียนได้ตามเวลาของตัวเอง</p></div></div>
+          <div class="res-card"><span class="res-flag">🔬</span><div><p class="res-title">สสวท. AI Workshop</p><p class="res-sub">จัดทุกภาคการศึกษา เน้นปฏิบัติจริงในห้องเรียน</p></div></div>
+        </div>
+      </div>
+      <div class="col gap-sm">
+        <h4 class="c-dark">🏫 โรงเรียนตัวอย่างในไทย</h4>
+        <div class="col gap-xs">
+          <div class="res-card"><span class="res-flag">⭐</span><div><p class="res-title">รร.สาธิตจุฬาฯ ฝ่ายมัธยม</p><p class="res-sub">ใช้ AI ในการเรียนการสอนตั้งแต่ปี 2566 — contact สาธิตฯ เพื่อ site visit</p></div></div>
+          <div class="res-card"><span class="res-flag">⭐</span><div><p class="res-title">รร.มหิดลวิทยานุสรณ์</p><p class="res-sub">Project-based learning ผสม AI tools — model สำหรับโรงเรียนวิทยาศาสตร์</p></div></div>
+          <div class="res-card"><span class="res-flag">⭐</span><div><p class="res-title">รร.กำเนิดวิทย์</p><p class="res-sub">STEM + AI integration — รูปแบบการสอนที่ AI เป็น core tool</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">63 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 47 — INTERNATIONAL REPORTS (dark)
+     ============================================================ -->
+<section class="slide slide-dark" aria-label="International reports and frameworks">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label" style="color:var(--terracotta);">🌐 ทรัพยากรต่างประเทศ</div>
+      <h2 class="c-ivory">รายงาน + Framework สากล</h2>
+      <p class="c-silver" style="font-size:var(--small-size);">ใช้อ้างอิงเมื่อต้องเสนอ policy ให้ต้นสังกัดหรือคณะกรรมการ</p>
+    </div>
+    <div class="reveal grid2" style="gap:clamp(0.8rem,1.5vw,1.5rem);">
+      <div class="card-dark row gap-sm" style="align-items:flex-start;border-left:3px solid var(--terracotta) !important;">
+        <span style="font-size:1.3rem;flex-shrink:0;">🇪🇺</span>
+        <div><p class="res-title" style="color:var(--ivory);">OECD AI in Education Framework (2024)</p><p class="res-sub" style="color:var(--warm-silver);">oecd.org/education — กรอบมาตรฐานสากลที่ประเทศ OECD ใช้ reference</p></div>
+      </div>
+      <div class="card-dark row gap-sm" style="align-items:flex-start;border-left:3px solid var(--coral) !important;">
+        <span style="font-size:1.3rem;flex-shrink:0;">🌍</span>
+        <div><p class="res-title" style="color:var(--ivory);">UNESCO Guidance for Generative AI in Education (2023)</p><p class="res-sub" style="color:var(--warm-silver);">แนวทางจาก UNESCO สำหรับผู้บริหารการศึกษา — มีเวอร์ชัน PDF ฟรี</p></div>
+      </div>
+      <div class="card-dark row gap-sm" style="align-items:flex-start;border-left:3px solid var(--warm-sand) !important;">
+        <span style="font-size:1.3rem;flex-shrink:0;">🇪🇺</span>
+        <div><p class="res-title" style="color:var(--ivory);">EU AI Act + Education Guidelines (2024)</p><p class="res-sub" style="color:var(--warm-silver);">กฎหมาย AI ของสหภาพยุโรป — บทที่เกี่ยวกับการศึกษาและเด็ก</p></div>
+      </div>
+      <div class="card-dark row gap-sm" style="align-items:flex-start;border-left:3px solid rgba(255,255,255,0.2) !important;">
+        <span style="font-size:1.3rem;flex-shrink:0;">🌐</span>
+        <div><p class="res-title" style="color:var(--ivory);">WEF Future of Jobs Report 2025</p><p class="res-sub" style="color:var(--warm-silver);">ข้อมูลทักษะที่ตลาดแรงงานต้องการ — ใช้โน้มน้าวว่า AI skills สำคัญสำหรับเด็ก</p></div>
+      </div>
+    </div>
+    <div class="reveal card-dark row gap-sm" style="align-items:center;border:1px solid rgba(201,100,66,0.3) !important;">
+      <span class="c-terra" style="font-size:1rem;flex-shrink:0;">💡</span>
+      <p class="c-silver" style="font-size:var(--small-size);">ทุก report ด้านบนดาวน์โหลดฟรีจากเว็บ official — แนบกับ policy proposal ของโรงเรียนได้ทันที</p>
+    </div>
+  </div>
+  <span class="slide-num slide-num-light">64 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 48 — INTERNATIONAL POLICY EXAMPLES (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="International policy examples">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">🌐 ทรัพยากรต่างประเทศ</div>
+      <h2 class="c-dark">Policy ตัวอย่างจากทั่วโลก</h2>
+      <p class="c-olive" style="font-size:var(--small-size);">ศึกษา policy ที่ implement แล้วได้ผล — adapts ให้เหมาะกับบริบทไทย</p>
+    </div>
+    <div class="reveal col gap-sm" style="width:100%;">
+      <div class="card row gap-md" style="align-items:flex-start;">
+        <span style="font-size:1.5rem;flex-shrink:0;">🇸🇬</span>
+        <div class="col gap-xs" style="flex:1;">
+          <h4 class="c-dark">Singapore MOE EduTech Masterplan 2030</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">แผนแม่บท 10 ปีของ Singapore — AI integration ทุกระดับการศึกษา มี timeline และ KPI ชัดเจน เหมาะใช้เป็น benchmark</p>
+        </div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;">
+        <span style="font-size:1.5rem;flex-shrink:0;">🇬🇧</span>
+        <div class="col gap-xs" style="flex:1;">
+          <h4 class="c-dark">UK DfE: Generative AI in Education (2023)</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">แนวทางจากกระทรวงศึกษาอังกฤษ — ครอบคลุม academic integrity, safeguarding, และ teacher upskilling</p>
+        </div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;">
+        <span style="font-size:1.5rem;flex-shrink:0;">🇦🇺</span>
+        <div class="col gap-xs" style="flex:1;">
+          <h4 class="c-dark">Australia Framework for Generative AI in Schools (2024)</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">Framework ล่าสุด เน้น safe and responsible use — language ชัดเจน เหมาะ adapt เป็น policy ไทย</p>
+        </div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;">
+        <span style="font-size:1.5rem;flex-shrink:0;">🇺🇸</span>
+        <div class="col gap-xs" style="flex:1;">
+          <h4 class="c-dark">New York City DOE — AI Toolkit for Schools</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">Toolkit ครบชุดสำหรับโรงเรียน รวม policy templates, teacher training guides, และ parent communication templates</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">65 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 49 — INTERNATIONAL MOOCS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="International MOOCs">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">🌐 ทรัพยากรต่างประเทศ</div>
+      <h2 class="c-dark">หลักสูตร/MOOC ออนไลน์</h2>
+      <p class="c-olive" style="font-size:var(--small-size);">แนะนำให้ Champions เริ่มเรียนหลักสูตรเหล่านี้ใน ม.1–2 ของ Roadmap</p>
+    </div>
+    <div class="reveal grid2" style="gap:clamp(0.8rem,1.5vw,1.5rem);">
+      <div class="card col gap-xs">
+        <div class="row gap-sm" style="align-items:center;"><span style="font-size:1.3rem;">🤖</span><h4 class="c-dark">AI4K12.org</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);">Five Big Ideas in AI — ออกแบบสำหรับ K-12 โดยเฉพาะ ฟรี มีทั้ง curriculum และ teacher guide</p>
+        <div class="tag tag-terra" style="width:fit-content;">ฟรี · K-12 Specific</div>
+      </div>
+      <div class="card col gap-xs">
+        <div class="row gap-sm" style="align-items:center;"><span style="font-size:1.3rem;">📊</span><h4 class="c-dark">Coursera: AI for Everyone</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);">Andrew Ng — ไม่ต้องมีพื้นฐาน coding เลย เหมาะสำหรับผู้บริหาร ใช้เวลา 6 ชม.</p>
+        <div class="tag tag-light" style="width:fit-content;">มีค่าใช้จ่าย · Audit ฟรีได้</div>
+      </div>
+      <div class="card col gap-xs">
+        <div class="row gap-sm" style="align-items:center;"><span style="font-size:1.3rem;">🔍</span><h4 class="c-dark">Google AI Essentials</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);">ฟรี 4 ชม. จาก Google — เน้น practical tools ที่ครูใช้ได้ทันที มีใบรับรอง</p>
+        <div class="tag tag-terra" style="width:fit-content;">ฟรี · มีใบรับรอง</div>
+      </div>
+      <div class="card col gap-xs">
+        <div class="row gap-sm" style="align-items:center;"><span style="font-size:1.3rem;">🎓</span><h4 class="c-dark">MIT RAISE: Day of AI</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);">MIT — curriculum ฟรีสำหรับสอนเด็ก AI Literacy มีแผนการสอนพร้อมใช้สำหรับครู</p>
+        <div class="tag tag-terra" style="width:fit-content;">ฟรี · Classroom Ready</div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">66 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 50 — INTERNATIONAL EXAMPLE SCHOOLS (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="International example schools">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">🌐 ทรัพยากรต่างประเทศ</div>
+      <h2 class="c-dark">โรงเรียนตัวอย่างระดับโลก</h2>
+      <p class="c-olive" style="font-size:var(--small-size);">ศึกษาวิธีที่โรงเรียนชั้นนำ implement AI — แล้ว adapt ให้เหมาะกับบริบทไทย</p>
+    </div>
+    <div class="reveal grid2" style="gap:clamp(0.8rem,1.5vw,1.5rem);">
+      <div class="card col gap-sm">
+        <div class="row gap-sm" style="align-items:center;"><span style="font-size:1.3rem;">🇺🇸</span><h4 class="c-dark">Khan Lab School</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);">ใช้ Khanmigo — AI tutor ส่วนตัวสำหรับนักเรียนทุกคน สอน at their own pace, ครูเป็น facilitator</p>
+        <div class="tag tag-terra" style="width:fit-content;">AI-Native Learning</div>
+      </div>
+      <div class="card col gap-sm">
+        <div class="row gap-sm" style="align-items:center;"><span style="font-size:1.3rem;">🇺🇸</span><h4 class="c-dark">Alpha School (Texas)</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);">เรียน 2 ชั่วโมง/วัน ผ่าน AI — แล้วใช้เวลาที่เหลือ life skills + passion projects แนวคิดสุดล้ำ</p>
+        <div class="tag tag-terra" style="width:fit-content;">2-Hour AI Learning Model</div>
+      </div>
+      <div class="card col gap-sm">
+        <div class="row gap-sm" style="align-items:center;"><span style="font-size:1.3rem;">🇸🇬</span><h4 class="c-dark">Singapore American School</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);">AI Literacy ตั้งแต่ K–12 — มี curriculum แยกตามช่วงวัย เป็น gold standard ของ Asia</p>
+        <div class="tag tag-terra" style="width:fit-content;">K-12 AI Literacy</div>
+      </div>
+      <div class="card col gap-sm">
+        <div class="row gap-sm" style="align-items:center;"><span style="font-size:1.3rem;">🌍</span><h4 class="c-dark">United World College</h4></div>
+        <p class="c-olive" style="font-size:var(--small-size);">Global AI Initiative — นักเรียน 100+ ประเทศเรียนรู้ AI ร่วมกัน เน้น ethics และ global citizenship</p>
+        <div class="tag tag-terra" style="width:fit-content;">Global AI Initiative</div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">67 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 51 — NEXT STEPS SUMMARY (light)
+     ============================================================ -->
+<section class="slide slide-light" aria-label="Next steps summary">
+  <div class="slide-content col gap-md" style="max-width:min(90vw,1100px);margin:0 auto;width:100%;">
+    <div class="reveal col gap-xs">
+      <div class="label c-terra">สิ่งที่ต้องทำต่อ</div>
+      <h2 class="c-dark">จาก Workshop สู่โรงเรียน</h2>
+      <p class="c-olive" style="font-size:var(--body-size);">คุณกลับไปพร้อมกับ 4 outputs — นี่คือ timeline</p>
+    </div>
+    <div class="reveal col gap-sm" style="width:100%;">
+      <div class="card row gap-md" style="align-items:flex-start;">
+        <div class="tag tag-terra" style="flex-shrink:0;white-space:nowrap;">7 วัน</div>
+        <div class="col gap-xs" style="flex:1;">
+          <h4 class="c-dark">ประชุม Champions ครั้งแรก</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">แจ้ง Policy v0 + Role ของ Champion แต่ละคน + เปิด OBEC AI Academy ให้ลงทะเบียน</p>
+        </div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;">
+        <div class="tag tag-terra" style="flex-shrink:0;white-space:nowrap;">14 วัน</div>
+        <div class="col gap-xs" style="flex:1;">
+          <h4 class="c-dark">Refine Policy v0 → v1</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">รวบ feedback จากครู → ปรับ 7 ส่วน → ส่ง Letter to Parents → ประกาศอย่างเป็นทางการ</p>
+        </div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;">
+        <div class="tag tag-terra" style="flex-shrink:0;white-space:nowrap;">30 วัน</div>
+        <div class="col gap-xs" style="flex:1;">
+          <h4 class="c-dark">Check-in Commitment Card</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">วิทยากรส่ง card คืน + ประเมิน: ทำได้กี่ % + Champions เริ่ม mini-workshop ครูกลุ่มแรก</p>
+        </div>
+      </div>
+      <div class="card row gap-md" style="align-items:flex-start;">
+        <div class="tag tag-terra" style="flex-shrink:0;white-space:nowrap;">6 เดือน</div>
+        <div class="col gap-xs" style="flex:1;">
+          <h4 class="c-dark">วัดผล + ปรับ Roadmap</h4>
+          <p class="c-olive" style="font-size:var(--small-size);">ทำ AI Readiness Assessment ใหม่ + เปรียบกับ baseline วันนี้ + วาง 6 เดือนถัดไป</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">68 / 69</span>
+</section>
+
+<!-- ============================================================
+     SLIDE 52 — CLOSING QUOTE (dark)
+     ============================================================ -->
+<section class="slide slide-dark center" aria-label="Closing slide">
+  <div class="deco-ring" style="width:min(70vw,800px);height:min(70vw,800px);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="deco-ring" style="width:min(48vw,550px);height:min(48vw,550px);top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(201,100,66,0.2);"></div>
+  <div class="slide-content center col gap-lg" style="align-items:center;max-width:min(80vw,860px);margin:0 auto;">
+    <div class="reveal" style="width:clamp(2rem,4vw,3rem);height:3px;background:var(--terracotta);border-radius:2px;"></div>
+    <blockquote class="reveal" style="font-family:var(--font-serif);font-size:clamp(1.1rem,2.5vw,2.1rem);font-weight:500;color:var(--ivory);text-align:center;line-height:1.45;">
+      "AI ไม่ได้มาเปลี่ยนการศึกษา<br>
+      <span class="c-coral">แต่ผู้บริหารที่ใช้ AI เป็น</span><br>
+      จะเปลี่ยนการศึกษา"
+    </blockquote>
+    <div class="reveal" style="width:clamp(2rem,4vw,3rem);height:3px;background:var(--terracotta);border-radius:2px;"></div>
+    <p class="reveal label" style="color:var(--stone-gray);letter-spacing:0.12em;">— AI-Ready School Leaders Workshop —</p>
+    <div class="reveal row gap-sm" style="flex-wrap:wrap;justify-content:center;margin-top:clamp(0.5rem,1vw,1rem);">
+      <div class="tag tag-dark">📊 AI Readiness Score</div>
+      <div class="tag tag-dark">📜 Policy Draft v0</div>
+      <div class="tag tag-dark">👥 Champions List</div>
+      <div class="tag tag-dark">🚀 6-Month Roadmap</div>
+    </div>
+    <p class="reveal" style="font-family:var(--font-sans);font-size:var(--small-size);color:var(--stone-gray);text-align:center;">Resources: OECD · UNESCO · Singapore MOE · OBEC · สสวท.</p>
+  </div>
+  <span class="slide-num slide-num-light">69 / 69</span>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT: PRESENTATION CONTROLLER
+     ============================================================ -->
+<script>
+class SlidePresentation {
+  constructor() {
+    this.slides = Array.from(document.querySelectorAll('.slide'));
+    this.total = this.slides.length;
+    this.current = 0;
+    this.isScrolling = false;
+
+    this.progressEl = document.getElementById('progress');
+    this.navDotsEl  = document.getElementById('nav-dots');
+
+    this.buildNavDots();
+    this.setupIntersectionObserver();
+    this.setupKeyboard();
+    this.setupWheel();
+    this.setupTouch();
+    this.updateProgress(0);
+    // Mark first slide visible immediately
+    setTimeout(() => this.slides[0].classList.add('visible'), 50);
+  }
+
+  /* ---------- Nav Dots ---------- */
+  buildNavDots() {
+    this.navDotsEl.innerHTML = '';
+    this.slides.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'nav-dot' + (i === 0 ? ' active' : '');
+      btn.setAttribute('aria-label', `Slide ${i + 1}`);
+      btn.addEventListener('click', () => this.goTo(i));
+      this.navDotsEl.appendChild(btn);
+    });
+  }
+
+  updateDots(idx) {
+    this.navDotsEl.querySelectorAll('.nav-dot').forEach((d, i) =>
+      d.classList.toggle('active', i === idx));
+  }
+
+  updateProgress(idx) {
+    const pct = this.total > 1 ? (idx / (this.total - 1)) * 100 : 100;
+    this.progressEl.style.width = pct + '%';
+  }
+
+  /* ---------- Navigation ---------- */
+  goTo(idx) {
+    if (idx < 0 || idx >= this.total) return;
+    this.current = idx;
+    this.slides[idx].scrollIntoView({ behavior: 'smooth' });
+    this.updateDots(idx);
+    this.updateProgress(idx);
+  }
+
+  next() { this.goTo(this.current + 1); }
+  prev() { this.goTo(this.current - 1); }
+
+  /* ---------- Keyboard ---------- */
+  setupKeyboard() {
+    document.addEventListener('keydown', e => {
+      const map = {
+        ArrowDown: () => this.next(),
+        ArrowRight: () => this.next(),
+        ArrowUp: () => this.prev(),
+        ArrowLeft: () => this.prev(),
+        ' ': () => this.next(),
+        PageDown: () => this.next(),
+        PageUp: () => this.prev(),
+        Home: () => this.goTo(0),
+        End: () => this.goTo(this.total - 1),
+      };
+      if (map[e.key]) { e.preventDefault(); map[e.key](); }
+    });
+  }
+
+  /* ---------- Mouse Wheel ---------- */
+  setupWheel() {
+    let last = 0;
+    document.addEventListener('wheel', e => {
+      e.preventDefault();
+      const now = Date.now();
+      if (now - last < 600) return;
+      last = now;
+      e.deltaY > 0 ? this.next() : this.prev();
+    }, { passive: false });
+  }
+
+  /* ---------- Touch ---------- */
+  setupTouch() {
+    let startY = 0, startX = 0;
+    document.addEventListener('touchstart', e => {
+      startY = e.touches[0].clientY;
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+    document.addEventListener('touchend', e => {
+      const dy = startY - e.changedTouches[0].clientY;
+      const dx = startX - e.changedTouches[0].clientX;
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 40) {
+        dy > 0 ? this.next() : this.prev();
+      }
+    }, { passive: true });
+  }
+
+  /* ---------- Intersection Observer (reveal animations) ---------- */
+  setupIntersectionObserver() {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const idx = this.slides.indexOf(entry.target);
+          entry.target.classList.add('visible');
+          if (idx !== -1) {
+            this.current = idx;
+            this.updateDots(idx);
+            this.updateProgress(idx);
+          }
+        }
+      });
+    }, { threshold: 0.5 });
+
+    this.slides.forEach(s => obs.observe(s));
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => new SlidePresentation());
+
+/* === ASSESSMENT SYSTEM === */
+const assessData = { name: '', school: '', role: '', scores: {} };
+const assessTopics = [
+  { id: 'ai-policy',          label: 'AI Policy' },
+  { id: 'staff-training',     label: 'Staff Training' },
+  { id: 'parent-comms',       label: 'Parent Comms' },
+  { id: 'data-privacy',       label: 'Data Privacy' },
+  { id: 'vision',             label: 'Vision' },
+  { id: 'tools-usage',        label: 'Tools Usage' },
+  { id: 'academic-integrity', label: 'Academic Integrity' },
+  { id: 'budget',             label: 'Budget' },
+  { id: 'student-guidance',   label: 'Student Guidance' },
+  { id: 'review',             label: 'Review Process' },
+];
+
+function saveAssessInfo() {
+  assessData.name   = document.getElementById('assess-name')?.value  || '';
+  assessData.school = document.getElementById('assess-school')?.value || '';
+  document.querySelectorAll('.assess-name-tag').forEach(el => {
+    el.textContent = assessData.name || '—';
+  });
+  try { localStorage.setItem('aiAssess', JSON.stringify(assessData)); } catch(e) {}
+}
+
+function selectRole(btn) {
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  assessData.role = btn.dataset.role;
+  try { localStorage.setItem('aiAssess', JSON.stringify(assessData)); } catch(e) {}
+}
+
+function selectScore(btn) {
+  const topic = btn.dataset.topic;
+  const score = parseInt(btn.dataset.score);
+  document.querySelectorAll(`#scores-${topic} .score-btn`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  assessData.scores[topic] = score;
+  try { localStorage.setItem('aiAssess', JSON.stringify(assessData)); } catch(e) {}
+}
+
+function renderResults() {
+  const total = assessTopics.reduce((sum, t) => sum + (assessData.scores[t.id] ?? 0), 0);
+  const pct   = Math.round((total / 50) * 100);
+
+  const nameEl = document.getElementById('result-name-display');
+  if (nameEl) {
+    const parts = [assessData.name, assessData.school, assessData.role].filter(Boolean);
+    nameEl.textContent = parts.length ? parts.join(' · ') : '—';
+  }
+
+  const totalEl = document.getElementById('result-total');
+  if (totalEl) totalEl.textContent = total;
+
+  const barEl = document.getElementById('result-bar');
+  if (barEl) setTimeout(() => { barEl.style.width = pct + '%'; }, 300);
+
+  const levelEl = document.getElementById('result-level');
+  if (levelEl) {
+    if      (total <= 15) levelEl.textContent = '🔴 ระยะเริ่มต้น — ยังต้องพัฒนาอีกมาก เริ่มจาก Vision และ Policy ก่อน';
+    else if (total <= 25) levelEl.textContent = '🟡 กำลังพัฒนา — เริ่มมีทิศทางที่ดี เพิ่ม Staff Training และ Parent Comms';
+    else if (total <= 38) levelEl.textContent = '🟠 ก้าวหน้า — ใกล้พร้อมแล้ว โฟกัสมิติที่คะแนนต่ำ';
+    else                  levelEl.textContent = '🟢 พร้อมมาก — โรงเรียนของคุณเป็นต้นแบบได้เลย!';
+  }
+
+  const catEl = document.getElementById('result-categories');
+  if (catEl) {
+    catEl.innerHTML = assessTopics.map(t => {
+      const s = assessData.scores[t.id] ?? 0;
+      const w = Math.round((s / 5) * 100);
+      return `<div class="card-dark col gap-xs" style="padding:clamp(0.6rem,1vw,1rem);">
+        <div class="row" style="justify-content:space-between;align-items:center;">
+          <span style="font-family:var(--font-sans);font-size:var(--small-size);color:var(--warm-silver);">${t.label}</span>
+          <span style="font-family:var(--font-serif);font-size:var(--h4-size);font-weight:500;color:${s>=4?'#d97757':'#c96442'};">${s}</span>
+        </div>
+        <div class="result-cat-bar"><div class="result-cat-fill" style="width:${w}%;"></div></div>
+      </div>`;
+    }).join('');
+  }
+}
+
+/* Restore saved state from localStorage */
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const saved = localStorage.getItem('aiAssess');
+    if (saved) {
+      Object.assign(assessData, JSON.parse(saved));
+      if (assessData.name)   { const el = document.getElementById('assess-name');   if (el) el.value = assessData.name; }
+      if (assessData.school) { const el = document.getElementById('assess-school'); if (el) el.value = assessData.school; }
+      if (assessData.role)   { document.querySelectorAll('.role-btn').forEach(b => { if (b.dataset.role === assessData.role) b.classList.add('selected'); }); }
+      assessTopics.forEach(t => {
+        if (assessData.scores[t.id] !== undefined) {
+          const btn = document.querySelector(`#scores-${t.id} [data-score="${assessData.scores[t.id]}"]`);
+          if (btn) btn.classList.add('selected');
+        }
+      });
+      document.querySelectorAll('.assess-name-tag').forEach(el => { el.textContent = assessData.name || '—'; });
+    }
+  } catch(e) {}
+
+  /* Render results whenever results slide is visible */
+  const resultsSlide = document.getElementById('assess-results');
+  if (resultsSlide) {
+    new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) renderResults();
+    }, { threshold: 0.4 }).observe(resultsSlide);
+  }
+});
+</script>
+
+<script>
+/* === CHART.JS INITIALIZATION (lazy — fires when slide enters viewport) === */
+document.addEventListener('DOMContentLoaded', () => {
+  const F = "'Sarabun', system-ui, sans-serif";
+  const C = {
+    terra:  '#c96442',
+    coral:  '#d97757',
+    sand:   '#e8e6dc',
+    silver: '#b0aea5',
+    error:  '#b53333',
+    sage:   '#7a9e87',
+    olive:  '#5e5d59',
+    stone:  '#87867f',
+  };
+
+  Chart.defaults.font.family = F;
+
+  /* Center-text plugin for doughnut charts */
+  const centerTextPlugin = {
+    id: 'centerText',
+    afterDraw(chart) {
+      if (!chart.config._centerLabel) return;
+      const { ctx, chartArea: { width, height, left, top } } = chart;
+      ctx.save();
+      const sz = Math.min(width, height) * 0.22;
+      ctx.font = `700 ${sz}px ${F}`;
+      ctx.fillStyle = chart.config._centerColor || C.terra;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(chart.config._centerLabel, left + width / 2, top + height / 2);
+      ctx.restore();
+    }
+  };
+  Chart.register(centerTextPlugin);
+
+  /* Chart factory functions — each returns a new Chart instance */
+  const factories = {
+
+    /* Slide 8: 89% doughnut — students using AI */
+    'chart-usage': (el) => new Chart(el, {
+      type: 'doughnut',
+      _centerLabel: '89%',
+      _centerColor: C.terra,
+      data: {
+        labels: ['ใช้ AI', 'ไม่ใช้'],
+        datasets: [{
+          data: [89, 11],
+          backgroundColor: [C.terra, C.sand],
+          borderWidth: 0,
+          hoverOffset: 6,
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: true, cutout: '68%',
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed}%` } }
+        }
+      }
+    }),
+
+    /* Slide 9: 78% doughnut — schools without AI policy */
+    'chart-policy': (el) => new Chart(el, {
+      type: 'doughnut',
+      _centerLabel: '78%',
+      _centerColor: C.error,
+      data: {
+        labels: ['ยังไม่มี Policy', 'มี Policy'],
+        datasets: [{
+          data: [78, 22],
+          backgroundColor: [C.error, C.sage],
+          borderWidth: 0,
+          hoverOffset: 6,
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: true, cutout: '68%',
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed}%` } }
+        }
+      }
+    }),
+
+    /* Slide 11: Radar — 4 global AI school models comparison */
+    'chart-models': (el) => new Chart(el, {
+      type: 'radar',
+      data: {
+        labels: ['Speed', 'ครบถ้วน', 'ประหยัด', 'ดูแลง่าย'],
+        datasets: [
+          { label: 'AI-Forward',      data: [5,5,3,3], backgroundColor: 'rgba(201,100,66,0.15)', borderColor: C.terra,   pointBackgroundColor: C.terra,   borderWidth: 2, pointRadius: 4 },
+          { label: 'AI-Supported ★', data: [4,4,4,4], backgroundColor: 'rgba(217,119,87,0.12)', borderColor: C.coral,   pointBackgroundColor: C.coral,   borderWidth: 2, pointRadius: 4 },
+          { label: 'AI-Cautious',     data: [2,3,5,5], backgroundColor: 'rgba(176,174,165,0.12)', borderColor: C.silver, pointBackgroundColor: C.silver, borderWidth: 2, pointRadius: 4 },
+          { label: 'AI-Resistant',    data: [1,1,5,5], backgroundColor: 'rgba(77,76,72,0.08)',   borderColor: '#4d4c48', pointBackgroundColor: '#4d4c48', borderWidth: 2, pointRadius: 4 },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: true,
+        scales: { r: {
+          min: 0, max: 5,
+          ticks: { stepSize: 1, display: false },
+          grid: { color: 'rgba(255,255,255,0.1)' },
+          angleLines: { color: 'rgba(255,255,255,0.1)' },
+          pointLabels: { font: { size: 11, family: F }, color: C.silver }
+        }},
+        plugins: { legend: { position: 'bottom', labels: { font: { size: 11, family: F }, color: C.silver, boxWidth: 10 } } }
+      }
+    }),
+
+    /* Slide 17: Radar — sample ผอ. vs ครู readiness gap */
+    'chart-readiness': (el) => new Chart(el, {
+      type: 'radar',
+      data: {
+        labels: ['AI Policy', 'Training', 'Parent\nComms', 'Data\nPrivacy', 'Vision', 'Tools\nUsage'],
+        datasets: [
+          { label: 'ผอ.',       data: [4,3,4,4,5,3], backgroundColor: 'rgba(201,100,66,0.15)', borderColor: C.terra,  pointBackgroundColor: C.terra,  borderWidth: 2, pointRadius: 4 },
+          { label: 'ครูแกนนำ', data: [2,3,2,3,4,4], backgroundColor: 'rgba(135,134,127,0.12)', borderColor: C.stone, pointBackgroundColor: C.stone, borderWidth: 2, pointRadius: 4 },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: true,
+        scales: { r: {
+          min: 0, max: 5,
+          ticks: { stepSize: 1, display: false },
+          grid: { color: 'rgba(94,93,89,0.15)' },
+          angleLines: { color: 'rgba(94,93,89,0.15)' },
+          pointLabels: { font: { size: 11, family: F }, color: C.olive }
+        }},
+        plugins: { legend: { position: 'bottom', labels: { font: { size: 12, family: F }, color: C.olive, boxWidth: 12 } } }
+      }
+    }),
+
+    /* Slide 29: Horizontal bar — champion multiplier effect */
+    'chart-impact': (el) => new Chart(el, {
+      type: 'bar',
+      data: {
+        labels: ['1 Champion', '3 Champions', '5 Champions'],
+        datasets: [{
+          label: 'ครูที่เปลี่ยนได้ (คน)',
+          data: [10, 30, 50],
+          backgroundColor: [C.sand, C.coral, C.terra],
+          borderWidth: 0, borderRadius: 6,
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: C.silver, font: { size: 11, family: F } }, border: { color: 'rgba(255,255,255,0.08)' } },
+          y: { grid: { display: false }, ticks: { color: C.sand, font: { size: 11, family: F } }, border: { display: false } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    }),
+  };
+
+  /* Lazy init via IntersectionObserver — each chart renders only when visible */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const id = entry.target.id;
+      if (factories[id]) {
+        factories[id](entry.target);
+        delete factories[id];
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  Object.keys(factories).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) obs.observe(el);
+  });
+});
+</script>
+</body>
+</html>
